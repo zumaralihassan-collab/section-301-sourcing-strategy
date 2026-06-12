@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 301 Sourcing Strategy - Zumar Ali</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#151d30; --bg2:#1a2238; --panel:#1e2742; --panel2:#27314f;
+  --line:#303c59; --line2:#3c4a6c;
+  --ink:#eef3fb; --muted:#a6b5cf; --faint:#7a8caa;
+  --cyan:#34d0e6; --cyan2:#1397b8; --amber:#f0b443; --amber2:#c4892a;
+  --green:#3ddc97; --red:#f06a5d; --violet:#a78bfa; --blue:#5b9cf0;
+  --mexico:#f0b443; --china:#f06a5d; --shadow:0 12px 34px rgba(0,0,0,.38);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#22304f 0%,transparent 60%),
+             radial-gradient(900px 500px at 0% 10%,#1b2a42 0%,transparent 55%),
+             var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cyan);color:#0b1322}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(21,29,48,.86);border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.3px;font-size:15px;display:flex;align-items:center;gap:10px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--amber));box-shadow:0 0 14px var(--cyan)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:var(--muted);font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;transition:.2s}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+
+/* ---------- HERO ---------- */
+.hero{padding:74px 0 48px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cyan);border:1px solid var(--line2);padding:6px 14px;border-radius:999px;background:var(--panel)}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:22px 0 14px;font-weight:800;letter-spacing:-.5px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--cyan2),var(--amber2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:17px;color:var(--muted);max-width:760px}
+.hero .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.hero .meta div{font-size:12.5px;color:var(--faint)}
+.hero .meta b{display:block;color:var(--ink);font-size:20px;font-weight:800;margin-bottom:2px}
+.hero .meta b span{font-size:13px;color:var(--cyan)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;padding:12px 20px;border-radius:10px;transition:.2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(100deg,var(--cyan2),var(--amber2));color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-ghost{background:var(--panel);border:1px solid var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan2)}
+.byline{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cyan2),var(--amber2));
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#04121a;box-shadow:var(--shadow)}
+.byline .who{font-size:14px;font-weight:700}
+.byline .who span{display:block;font-size:12px;color:var(--faint);font-weight:500}
+
+/* ---------- SECTION ---------- */
+section{padding:54px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.h2{font-size:clamp(23px,3.2vw,32px);font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+.lead{color:var(--muted);max-width:820px;font-size:15.5px;margin-bottom:26px}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.card.pad{padding:22px 24px}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:600}
+.kpi .d{font-size:11.5px;color:var(--faint);margin-top:6px}
+.kpi .chip{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.up{color:var(--green);background:rgba(52,211,153,.12)}
+.down{color:var(--red);background:rgba(248,113,113,.12)}
+.flat{color:var(--cyan);background:rgba(34,211,238,.12)}
+.accent-l{border-left:3px solid var(--cyan)}
+
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.panel .cap{font-size:12.5px;color:var(--faint);margin-bottom:16px}
+.chart-box{position:relative;height:320px}
+.chart-box.tall{height:380px}
+
+/* ---------- TABLE ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);font-weight:700}
+td{color:var(--ink)}
+tbody tr:hover{background:var(--panel2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.b-high{color:#fff;background:var(--red)}
+.b-elev{color:#1a1205;background:var(--amber)}
+.b-low{color:var(--green);background:rgba(52,211,153,.14)}
+
+/* ---------- MAP ---------- */
+.map-wrap{position:relative}
+.maplegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}
+.maplegend i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.tooltip{position:fixed;pointer-events:none;z-index:99;background:#0c1c33;color:#eaf1fb;border:1px solid #2c4a6e;
+  border-radius:9px;padding:9px 12px;font-size:12px;opacity:0;transition:opacity .12s;box-shadow:var(--shadow);max-width:220px}
+.tooltip b{color:#4cd0e6}
+.bub{cursor:pointer;transition:.15s}
+.bub:hover{stroke:#fff;stroke-width:2}
+
+/* ---------- KRALJIC ---------- */
+.kraljic{display:grid;grid-template-columns:54px 1fr 1fr;grid-template-rows:auto 1fr 1fr 54px;gap:0;
+  min-height:520px;margin-top:8px}
+.kq{border:1px solid var(--line);position:relative;padding:16px;min-height:200px;cursor:default}
+.kq h4{font-size:14px;font-weight:800;letter-spacing:.3px}
+.kq .desc{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kq.q-lev{background:linear-gradient(160deg,rgba(248,113,113,.10),transparent)}
+.kq.q-str{background:linear-gradient(160deg,rgba(251,191,36,.12),transparent)}
+.kq.q-non{background:linear-gradient(160deg,rgba(96,165,250,.08),transparent)}
+.kq.q-bot{background:linear-gradient(160deg,rgba(52,211,153,.08),transparent)}
+.kpill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;margin:5px 5px 0 0;cursor:pointer;transition:.15s}
+.kpill:hover{border-color:var(--cyan);color:var(--cyan)}
+.kpill .sh{font-size:10px;color:var(--faint)}
+.axis-y{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint)}
+.axis-x{grid-column:2/4;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint)}
+.axis-top{grid-column:2/4;display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);padding:0 16px 6px}
+
+/* ---------- GAME THEORY ---------- */
+.gt-matrix{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.gt-matrix th,.gt-matrix td{border:1px solid var(--line);text-align:center;padding:0}
+.gt-matrix .corner{background:transparent;border:none}
+.gt-matrix .hdr{background:var(--panel2);font-size:11.5px;color:var(--muted);padding:9px;font-weight:700}
+.cell{padding:16px 12px;cursor:default;transition:.15s;position:relative}
+.cell .pay{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.cell .note{font-size:10.5px;color:var(--muted);margin-top:4px;display:block}
+.cell.nash{background:rgba(248,113,113,.14);box-shadow:inset 0 0 0 2px var(--red)}
+.cell.pareto{background:rgba(52,211,153,.12);box-shadow:inset 0 0 0 2px var(--green)}
+.cell.win{background:rgba(34,211,238,.08)}
+.cell:hover{background:var(--panel2)}
+.gt-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:8px}
+
+/* ---------- RECS ---------- */
+.acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--panel)}
+.acc summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:14px}
+.acc summary::-webkit-details-marker{display:none}
+.acc .n{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--cyan2),var(--amber2));
+  color:#04121a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.acc summary .arr{margin-left:auto;color:var(--faint);transition:.2s}
+.acc[open] summary .arr{transform:rotate(90deg);color:var(--cyan)}
+.acc .body{padding:0 20px 18px 60px;color:var(--muted);font-size:14px}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:26px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.profile-card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:26px;text-align:center;align-self:start;position:sticky;top:80px}
+.profile-card .big-av{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--cyan2),var(--amber2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#04121a;box-shadow:var(--shadow)}
+.profile-card .nm{font-size:19px;font-weight:800}
+.profile-card .rl{font-size:13px;color:var(--cyan);margin:4px 0 14px;font-weight:600}
+.profile-card .contact{font-size:12.5px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);padding-top:14px;text-align:left}
+.profile-card .contact div{display:flex;gap:8px}
+.profile-card .contact .k{color:var(--faint);min-width:62px}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px var(--bg)}
+.tl-item .role{font-size:15px;font-weight:700}
+.tl-item .org{font-size:13px;color:var(--cyan);font-weight:600}
+.tl-item .when{font-size:11.5px;color:var(--faint);margin:2px 0 8px}
+.tl-item ul{margin:0 0 0 16px;color:var(--muted);font-size:13px}
+.tl-item li{margin-bottom:4px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.skill-tags span{font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);padding:4px 10px;border-radius:7px;color:var(--muted)}
+.skill-grp{margin-bottom:14px}
+.skill-grp .gl{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:7px}
+
+/* ---------- MISC ---------- */
+.callout{border-left:3px solid var(--amber);background:linear-gradient(90deg,rgba(251,191,36,.08),transparent);
+  padding:14px 18px;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink);margin-top:18px}
+.callout b{color:var(--amber)}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.minipill{font-size:12px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+.foot-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.toplink{font-size:12px;color:var(--cyan);font-weight:600}
+.note-src{font-size:11.5px;color:var(--faint);margin-top:10px;font-style:italic}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>Section 301 Sourcing Strategy</div>
+    <div class="nav-links">
+      <a href="#summary">Summary</a>
+      <a href="#inflection">Inflection</a>
+      <a href="#shift">Volume Shift</a>
+      <a href="#map">Risk Map</a>
+      <a href="#concentration">Concentration</a>
+      <a href="#kraljic">Kraljic</a>
+      <a href="#gametheory">Game Theory</a>
+      <a href="#recommendations">Strategy</a>
+      <a href="#about">Analyst</a>
+      <a href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="color:var(--cyan)">Résumé ↗</a>
+      <a href="Trade-Analysis-Report.pdf" target="_blank" rel="noopener" style="color:var(--cyan)">Full Report ↗</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Independent Supply Chain Strategy Project</span>
+    <h1>Power Distribution Sourcing Risk &amp;<br><span class="grad">Supplier Diversification Analysis</span></h1>
+    <p class="sub">Quantifying the Section 301 inflection in US sourcing of electric motors, generators, insulated wire and fiber-optic cable (HTS 8501 + 8544) - regression analysis, concentration risk scoring, and game-theoretic strategy recommendations.</p>
+    <div class="meta">
+      <div><b>207</b>countries analyzed</div>
+      <div><b>2016 <span>→</span> 2026</b>10-year window</div>
+      <div><b>$48.9B</b>2025 combined customs value</div>
+      <div><b>1,155</b>valid data rows</div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="Trade-Analysis-Report.pdf" target="_blank" rel="noopener">📄 Read the full report (PDF)</a>
+      <a class="btn btn-ghost" href="#inflection">Explore the analysis ↓</a>
+    </div>
+    <div class="byline">
+      <div class="avatar">ZA</div>
+      <div class="who">Zumar Ali
+        <span>Sourcing &amp; Trade Analyst · Dataset: USITC DataWeb · US Imports for Consumption</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EXEC SUMMARY ============ -->
+<section id="summary">
+  <div class="wrap">
+    <div class="eyebrow">Executive Summary</div>
+    <h2 class="h2">Past the inflection, not yet through the diversification</h2>
+    <p class="lead">The 2018 Section 301 tariffs, 2020 USMCA implementation, and the COVID supply shock restructured US sourcing for HTS 8501 + 8544. China dependence has structurally fallen, but the displaced volume concentrated into a single new supplier - Mexico - swapping one concentration risk for another.</p>
+
+    <div class="grid g4" style="margin-bottom:18px">
+      <div class="card kpi accent-l reveal">
+        <span class="chip down">-31.4%</span>
+        <div class="v">$4.75B</div>
+        <div class="l">China imports, 2023</div>
+        <div class="d">Down from $6.92B 2018 peak</div>
+      </div>
+      <div class="card kpi accent-l reveal">
+        <span class="chip down">-12.1 pp</span>
+        <div class="v">10.0%</div>
+        <div class="l">China import share, 2025</div>
+        <div class="d">From 22.1% in 2016 · R²=0.94</div>
+      </div>
+      <div class="card kpi accent-l reveal">
+        <span class="chip up">+76%</span>
+        <div class="v">45.0%</div>
+        <div class="l">Mexico share, 2025</div>
+        <div class="d">New dominant concentration risk</div>
+      </div>
+      <div class="card kpi accent-l reveal">
+        <span class="chip flat">-47 / yr</span>
+        <div class="v">2,245</div>
+        <div class="l">Supplier HHI, 2025</div>
+        <div class="d">Moderately concentrated band</div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>Six headline findings</h3>
+        <p class="cap">What ten years of USITC import data establishes</p>
+        <ul style="margin-left:18px;color:var(--muted);font-size:14px;line-height:1.9">
+          <li>China imports fell <b style="color:var(--ink)">31.4%</b> from the 2018 peak to 2023; the trend slope flipped from +$469M/yr to -$159M/yr - a <b style="color:var(--ink)">$628M/yr</b> structural break.</li>
+          <li>China share declined <b style="color:var(--ink)">1.51 pp per year</b> (R²=0.94, p&lt;0.0001) - about 12 points of sourcing moved off China.</li>
+          <li>Mexico absorbed most displaced volume: <b style="color:var(--ink)">$12.5B → $22.0B</b> (slope $1.08B/yr, R²=0.88).</li>
+          <li>China-alternatives surged: Vietnam +462%, India +682%, Malaysia +569%, Thailand +271%.</li>
+          <li>HHI fell from 2,685 to 2,245 - but the gain accrued to <b style="color:var(--ink)">one</b> supplier.</li>
+          <li>Difference-in-differences places China <b style="color:var(--ink)">~63% below</b> peer-supplier trajectory (R²=0.96).</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Strategic implications</h3>
+        <p class="cap">Three overlapping game-theoretic equilibria</p>
+        <p style="color:var(--muted);font-size:14px">The US-China tariff dynamic is a repeated <b style="color:var(--ink)">Prisoner's Dilemma</b> currently locked at mutual defection. Intra-industry nearshoring is a second coordination dilemma that tariffs partially solved. Escalation events approach a <b style="color:var(--ink)">Chicken Game</b> whose catastrophic full-decoupling cell is low-probability but high-impact.</p>
+        <div class="callout"><b>Bottom line:</b> the US has not built a diversified base - it has shifted concentration from China to Mexico. The strategic task now is diversification within nearshoring, not further substitution.</div>
+        <div class="pill-row">
+          <span class="minipill">OLS &amp; segmented regression</span>
+          <span class="minipill">Difference-in-differences</span>
+          <span class="minipill">HHI concentration</span>
+          <span class="minipill">Composite risk scoring</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFLECTION ============ -->
+<section id="inflection">
+  <div class="wrap">
+    <div class="eyebrow">The Tariff-Era Regression</div>
+    <h2 class="h2">A direction reversal, not a level shift</h2>
+    <p class="lead">A segmented OLS model splits the series at the mid-2018 Section 301 breakpoint. China imports were rising at +$469M/yr before; after, the slope reversed to -$159M/yr. The China share signal - which controls for total-market scale - is a textbook linear decline.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>China imports: pre / post-2018 segmented regression</h3>
+        <p class="cap">Customs value, $B · breakpoint at 2018 Section 301 implementation</p>
+        <div class="chart-box"><canvas id="chChina"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>China share of US imports</h3>
+        <p class="cap">Share of HTS 8501 + 8544 · linear trend -1.51 pp/yr, R²=0.94</p>
+        <div class="chart-box"><canvas id="chShare"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--green)">+$469M</div><div class="l">Pre-2018 slope / yr</div><div class="d">R²=0.98 · rising fast</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--red)">-$159M</div><div class="l">Post-2018 slope / yr</div><div class="d">R²=0.26 · COVID noise</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--amber)">-$628M</div><div class="l">Slope swing (post-pre)</div><div class="d">Magnitude of the break</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--cyan)">-0.984</div><div class="l">DiD Post × Treated</div><div class="d">log-USD · ~63% below peers</div></div></div>
+    </div>
+    <p class="note-src">A difference-in-differences model with Mexico, Vietnam and India as controls confirms the 2018 break is China-specific, not a general slowdown (R²=0.96).</p>
+  </div>
+</section>
+
+<!-- ============ VOLUME SHIFT ============ -->
+<section id="shift">
+  <div class="wrap">
+    <div class="eyebrow">Where the Volume Went</div>
+    <h2 class="h2">Mexico absorbed the displacement - Southeast Asia and India scaled fast</h2>
+    <p class="lead">Mexico's rise mirrors China's decline after 2018, reinforced by USMCA. A coherent six-country China-alternative cohort all show statistically significant positive growth slopes - but collectively still under 18% of the 2025 mix.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>Mexico vs China</h3>
+        <p class="cap">Customs value, $B · the mirror-image crossover</p>
+        <div class="chart-box"><canvas id="chMexChina"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>China-alternative cohort - indexed growth</h3>
+        <p class="cap">2016 = 100 · all six slopes positive and significant</p>
+        <div class="chart-box"><canvas id="chAlt"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>China-alternative cohort detail (2016 → 2025)</h3>
+      <p class="cap">Growth, trend slope and fit quality</p>
+      <table>
+        <thead><tr><th>Country</th><th class="num">Growth 2016→2025</th><th class="num">Slope ($M/yr)</th><th class="num">R²</th><th>Momentum</th></tr></thead>
+        <tbody>
+          <tr><td>India</td><td class="num" style="color:var(--green)">+682%</td><td class="num">+$116M</td><td class="num">0.87</td><td><span class="badge b-low">Tier-2 second source</span></td></tr>
+          <tr><td>Malaysia</td><td class="num" style="color:var(--green)">+569%</td><td class="num">+$26M</td><td class="num">0.64</td><td><span class="badge b-low">Emerging</span></td></tr>
+          <tr><td>Vietnam</td><td class="num" style="color:var(--green)">+462%</td><td class="num">+$283M</td><td class="num">0.94</td><td><span class="badge b-elev">Tier-1 alternative</span></td></tr>
+          <tr><td>Thailand</td><td class="num" style="color:var(--green)">+271%</td><td class="num">+$47M</td><td class="num">0.75</td><td><span class="badge b-low">Tier-2 second source</span></td></tr>
+          <tr><td>Indonesia</td><td class="num" style="color:var(--green)">+203%</td><td class="num">+$44M</td><td class="num">0.82</td><td><span class="badge b-low">Emerging</span></td></tr>
+          <tr><td>Philippines</td><td class="num" style="color:var(--green)">+86%</td><td class="num">+$64M</td><td class="num">0.82</td><td><span class="badge b-low">Emerging</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GEOGRAPHIC RISK MAP ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="eyebrow">Geographic Risk Mapping</div>
+    <h2 class="h2">Sourcing geography and longitude concentration</h2>
+    <p class="lead">Bubbles are sized by 2025 import share and colored by composite risk. The map exposes the core strategic fact: sourcing is splitting between a North American nearshore band (~100°W) and a dense East / Southeast Asia band (100-140°E). Hover any supplier for detail.</p>
+
+    <div class="panel map-wrap reveal">
+      <h3>World sourcing risk globe</h3>
+      <p class="cap">Auto-rotating orthographic globe · node size ∝ 2025 share · color = composite risk · hover to pause and inspect</p>
+      <div style="overflow-x:auto"><svg id="worldmap" viewBox="0 0 980 600" width="100%" style="min-width:640px"></svg></div>
+      <div class="maplegend">
+        <span><i style="background:var(--red)"></i>High risk</span>
+        <span><i style="background:var(--amber)"></i>Elevated</span>
+        <span><i style="background:var(--cyan)"></i>Watch</span>
+        <span><i style="background:var(--green)"></i>Low</span>
+        <span style="margin-left:auto;color:var(--faint)">Bubble size = 2025 import share</span>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>Longitude concentration band</h3>
+      <p class="cap">Each supplier plotted by longitude (°) · vertical position = composite risk score · the two clusters are the nearshore and Asia sourcing poles</p>
+      <div class="chart-box tall"><canvas id="chLon"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCENTRATION ============ -->
+<section id="concentration">
+  <div class="wrap">
+    <div class="eyebrow">Supplier Concentration &amp; Risk Flagging</div>
+    <h2 class="h2">HHI is falling - but concentration only shifted</h2>
+    <p class="lead">The Herfindahl-Hirschman Index dropped from 2,685 to 2,245, crossing from "highly" into "moderately" concentrated. The aggregate is misleading: China's lost share was captured mostly by Mexico, whose 45% single-supplier exposure rivals the pre-2018 China dependency.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>HHI concentration trend</h3>
+        <p class="cap">Sum of squared country shares × 10,000 · slope -47/yr, R²=0.86</p>
+        <div class="chart-box"><canvas id="chHHI"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Top US supplier countries, 2025</h3>
+        <p class="cap">Share of HTS 8501 + 8544 combined customs value</p>
+        <div class="chart-box"><canvas id="chTop"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>Composite supplier-risk score</h3>
+      <p class="cap">60% weight 2025 share · 25% peak-to-2025 decline · 15% CAGR volatility · higher = more concentrated / dependent</p>
+      <table>
+        <thead><tr><th>Rank</th><th>Country</th><th class="num">2025 share</th><th class="num">% from peak</th><th class="num">Risk score</th><th>Flag</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Mexico</b></td><td class="num">45.0%</td><td class="num">0.0%</td><td class="num">32.8</td><td><span class="badge b-high">HIGH - single-source exposure</span></td></tr>
+          <tr><td>2</td><td>China</td><td class="num">10.0%</td><td class="num">-29.2%</td><td class="num">20.5</td><td><span class="badge b-elev">ELEVATED - reliant + declining</span></td></tr>
+          <tr><td>3</td><td>Taiwan</td><td class="num">1.6%</td><td class="num">-25.3%</td><td class="num">14.0</td><td><span class="badge b-low">LOW - watch geopolitical</span></td></tr>
+          <tr><td>4</td><td>Germany</td><td class="num">3.0%</td><td class="num">-10.9%</td><td class="num">10.7</td><td><span class="badge b-low">LOW</span></td></tr>
+          <tr><td>5</td><td>Vietnam</td><td class="num">6.8%</td><td class="num">0.0%</td><td class="num">9.0</td><td><span class="badge b-low">LOW</span></td></tr>
+          <tr><td>6</td><td>Canada</td><td class="num">2.2%</td><td class="num">-5.6%</td><td class="num">8.8</td><td><span class="badge b-low">LOW</span></td></tr>
+          <tr><td>7</td><td>Japan</td><td class="num">3.8%</td><td class="num">0.0%</td><td class="num">8.0</td><td><span class="badge b-low">LOW</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KRALJIC ============ -->
+<section id="kraljic">
+  <div class="wrap">
+    <div class="eyebrow">Strategic Sourcing View</div>
+    <h2 class="h2">Kraljic portfolio positioning</h2>
+    <p class="lead">Suppliers mapped on the Kraljic matrix - supply risk (single-source exposure, geopolitical fragility) against profit impact (share of spend). Mexico sits in the strategic high-impact / high-risk quadrant; the diversification target is to pull volume left toward leverage and bottleneck management.</p>
+
+    <div class="kraljic reveal">
+      <div></div>
+      <div class="axis-top"><span>Lower profit impact ◀</span><span>▶ Higher profit impact</span></div>
+      <div class="axis-y">Supply risk →</div>
+      <div class="kq q-lev">
+        <h4>BOTTLENECK</h4>
+        <div class="desc">High supply risk, low profit impact - assure supply, build buffers.</div>
+        <span class="kpill">Taiwan <span class="sh">1.6%</span></span>
+        <span class="kpill">Thailand <span class="sh">2%</span></span>
+        <span class="kpill">Indonesia <span class="sh">~1%</span></span>
+      </div>
+      <div class="kq q-str">
+        <h4>STRATEGIC</h4>
+        <div class="desc">High risk, high impact - partner, dual-source, scenario-plan.</div>
+        <span class="kpill">Mexico <span class="sh">45.0%</span></span>
+        <span class="kpill">China <span class="sh">10.0%</span></span>
+        <span class="kpill">Vietnam <span class="sh">6.8%</span></span>
+      </div>
+      <div></div>
+      <div class="kq q-non">
+        <h4>NON-CRITICAL</h4>
+        <div class="desc">Low risk, low impact - standardize, automate ordering.</div>
+        <span class="kpill">Philippines <span class="sh">~1%</span></span>
+        <span class="kpill">Malaysia <span class="sh">~1%</span></span>
+      </div>
+      <div class="kq q-bot">
+        <h4>LEVERAGE</h4>
+        <div class="desc">Low risk, high impact - competitive bidding, exploit buying power.</div>
+        <span class="kpill">Canada <span class="sh">2.2%</span></span>
+        <span class="kpill">Germany <span class="sh">3.0%</span></span>
+        <span class="kpill">Japan <span class="sh">3.8%</span></span>
+        <span class="kpill">India <span class="sh">target</span></span>
+      </div>
+      <div></div>
+      <div class="axis-x">Profit impact / share of spend →</div>
+    </div>
+    <div class="callout"><b>Strategic move:</b> Mexico's 45% strategic-quadrant position is the single largest risk in the portfolio. Targeting Mexico below 30% within three years - with Vietnam and India as qualified second sources - migrates volume toward the more manageable leverage and bottleneck quadrants.</div>
+  </div>
+</section>
+
+<!-- ============ GAME THEORY ============ -->
+<section id="gametheory">
+  <div class="wrap">
+    <div class="eyebrow">Game-Theoretic Framing</div>
+    <h2 class="h2">Three classic 2×2 games map onto the sourcing situation</h2>
+    <p class="lead">The data describe outcomes; game theory explains the equilibria the system lands on. Payoffs are on an illustrative welfare scale - relative ordering is what matters. Hover cells for the reasoning.</p>
+
+    <div class="grid g3">
+      <!-- PD US v China -->
+      <div class="panel reveal">
+        <h3>Prisoner's Dilemma<span class="gt-tag" style="background:rgba(248,113,113,.15);color:var(--red)">US ↔ China</span></h3>
+        <p class="cap">Tariffs · Nash = mutual defection</p>
+        <table class="gt-matrix">
+          <tr><td class="corner"></td><td class="hdr">China: Cooperate</td><td class="hdr">China: Defect</td></tr>
+          <tr><td class="hdr">US: Cooperate</td>
+            <td class="cell pareto" title="Pareto-optimal low-tariff world"><span class="pay">5, 5</span><span class="note">Pareto-optimal</span></td>
+            <td class="cell" title="China captures rents"><span class="pay">-3, 8</span><span class="note">China rents</span></td></tr>
+          <tr><td class="hdr">US: Defect</td>
+            <td class="cell win" title="US revenue + reshoring"><span class="pay">8, -3</span><span class="note">US gains</span></td>
+            <td class="cell nash" title="Both impose tariffs - the observed equilibrium"><span class="pay">-2, -2</span><span class="note">Nash equilibrium</span></td></tr>
+        </table>
+        <p class="note-src">The +$469M → -$159M slope reversal in 2018 is consistent with entering this mutual-defection cell.</p>
+      </div>
+
+      <!-- PD Firm A v Firm B -->
+      <div class="panel reveal">
+        <h3>Prisoner's Dilemma<span class="gt-tag" style="background:rgba(251,191,36,.15);color:var(--amber)">Firm A ↔ Firm B</span></h3>
+        <p class="cap">Nearshoring coordination · tariffs shift the Nash</p>
+        <table class="gt-matrix">
+          <tr><td class="corner"></td><td class="hdr">B: Stay China</td><td class="hdr">B: Nearshore</td></tr>
+          <tr><td class="hdr">A: Stay China</td>
+            <td class="cell nash" title="Exposed equilibrium without tariffs"><span class="pay">2, 2</span><span class="note">Nash, exposed</span></td>
+            <td class="cell" title="A free-rides on cheap China"><span class="pay">6, -2</span><span class="note">A free-rides</span></td></tr>
+          <tr><td class="hdr">A: Nearshore</td>
+            <td class="cell" title="B free-rides"><span class="pay">-2, 6</span><span class="note">B free-rides</span></td>
+            <td class="cell pareto" title="Joint resilience - where tariffs push the industry"><span class="pay">4, 4</span><span class="note">Joint resilience</span></td></tr>
+        </table>
+        <p class="note-src">Section 301 costs the (Stay, Stay) cell, shifting Nash toward (Nearshore, Nearshore) - the observed post-2018 industry move.</p>
+      </div>
+
+      <!-- Chicken -->
+      <div class="panel reveal">
+        <h3>Chicken Game<span class="gt-tag" style="background:rgba(167,139,250,.15);color:var(--violet)">Escalation</span></h3>
+        <p class="cap">Two pure equilibria · catastrophic mutual cell</p>
+        <table class="gt-matrix">
+          <tr><td class="corner"></td><td class="hdr">China: Swerve</td><td class="hdr">China: Straight</td></tr>
+          <tr><td class="hdr">US: Swerve</td>
+            <td class="cell pareto" title="Phase One-style de-escalation"><span class="pay">4, 4</span><span class="note">Phase One deal</span></td>
+            <td class="cell" title="US loses face"><span class="pay">-4, 6</span><span class="note">US backs down</span></td></tr>
+          <tr><td class="hdr">US: Straight</td>
+            <td class="cell win" title="US wins escalation"><span class="pay">6, -4</span><span class="note">US wins</span></td>
+            <td class="cell nash" title="Full decoupling - supply rupture, inflation"><span class="pay">-10, -10</span><span class="note">Catastrophic decoupling</span></td></tr>
+        </table>
+        <p class="note-src">The record since 2018 cycles toward the catastrophic cell then partially de-escalates - markets struggle to price stable long-term chains.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATIONS ============ -->
+<section id="recommendations">
+  <div class="wrap">
+    <div class="eyebrow">Strategy Recommendations</div>
+    <h2 class="h2">Operational guidance for a sourcing director</h2>
+    <p class="lead">Seven data-driven moves that operationalize the empirical and game-theoretic findings for HTS 8501 + 8544 supply chains.</p>
+
+    <details class="acc reveal" open><summary><span class="n">1</span>Diversify within nearshoring - do not just swap China for Mexico<span class="arr">▶</span></summary>
+      <div class="body">Six China-alternative suppliers show statistically significant positive growth. Target a Mexico share below <b>30% within three years</b>, with second-source coverage in Vietnam and India. This brings HHI back below 1,800 and meaningfully reduces single-supplier exposure.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">2</span>Treat the post-2018 China decline as durable, not cyclical<span class="arr">▶</span></summary>
+      <div class="body">The segmented regression shows a $628M/yr slope reversal persisting seven years, and the DiD model places China ~63% below peer trajectory. Forecast models should use the post-2018 slope, not the full-period slope. The data do not support assuming a broad return to pre-2018 China sourcing.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">3</span>Build optionality against the Chicken-game catastrophic cell<span class="arr">▶</span></summary>
+      <div class="body">The (-10, -10) full-decoupling outcome is low-probability per cycle but cumulatively non-trivial across cycles. Dual-source critical SKUs between Tier-1 (Mexico, Vietnam) and Tier-2 (India, Thailand, Indonesia). The marginal cost of optionality is small relative to the expected loss in a catastrophic scenario.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">4</span>Use the firm-firm Prisoner's Dilemma to justify nearshoring CAPEX<span class="arr">▶</span></summary>
+      <div class="body">Industry-coordinated nearshoring (4, 4) beats the free-rider equilibrium (2, 2) once tariff certainty is priced in. The logic that justified the 2018-2024 Mexico capacity wave justifies the next wave into Vietnam and India - specifically for HTS 8544, where Mexico's share is highest.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">5</span>Track HHI and flag-tier countries quarterly<span class="arr">▶</span></summary>
+      <div class="body">HHI fell 47 points/yr (R²=0.86) - a useful leading indicator. A monthly HHI calculation on the procurement dashboard would have surfaced the Mexico-concentration risk by 2022, two to three years before it became the dominant share.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">6</span>Stress-test against three scenarios<span class="arr">▶</span></summary>
+      <div class="body">(a) USMCA renegotiation - model a 20% Mexico tariff and identify substitute capacity; (b) Section 301 partial reversal - model a 50% China tariff rollback; (c) Taiwan Strait disruption - model loss of Taiwanese capacity. The composite risk score is the input layer for these scenarios.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">7</span>Frame RFPs around supplier-CAGR and concentration, not just price<span class="arr">▶</span></summary>
+      <div class="body">Supplier-CAGR captures momentum (Vietnam and India exceed 30% CAGR); concentration captures resilience; price captures cost. Weighting these explicitly in RFP scoring rubrics is the procurement-side translation of the insight that the lowest-price equilibrium is not the Pareto-optimal one.</div></details>
+  </div>
+</section>
+
+<!-- ============ METHODOLOGY ============ -->
+<section id="methodology">
+  <div class="wrap">
+    <div class="eyebrow">Data &amp; Methodology</div>
+    <h2 class="h2">Regression coefficient appendix</h2>
+    <p class="lead">Source: USITC DataWeb, US Imports for Consumption - Customs Value, HTS 8501 + 8544, 207 countries, January 2016 through February 2026, annually aggregated (1,155 valid rows). The partial Jan-Feb 2026 column is excluded from regressions.</p>
+    <div class="panel reveal">
+      <table>
+        <thead><tr><th>Model</th><th class="num">Coefficient</th><th class="num">R²</th><th class="num">p-value</th></tr></thead>
+        <tbody>
+          <tr><td>China full OLS (2016-2025)</td><td class="num">-$167M / yr</td><td class="num">0.42</td><td class="num">0.043</td></tr>
+          <tr><td>China pre-2018 OLS</td><td class="num">+$469M / yr</td><td class="num">0.98</td><td class="num">0.088</td></tr>
+          <tr><td>China post-2018 OLS</td><td class="num">-$159M / yr</td><td class="num">0.26</td><td class="num">0.199</td></tr>
+          <tr><td>China share % linear trend</td><td class="num">-1.51 pp / yr</td><td class="num">0.94</td><td class="num">&lt;0.0001</td></tr>
+          <tr><td>Mexico full OLS (2016-2025)</td><td class="num">+$1.08B / yr</td><td class="num">0.88</td><td class="num">&lt;0.0001</td></tr>
+          <tr><td>Vietnam full OLS</td><td class="num">+$283M / yr</td><td class="num">0.94</td><td class="num">&lt;0.0001</td></tr>
+          <tr><td>India full OLS</td><td class="num">+$116M / yr</td><td class="num">0.87</td><td class="num">&lt;0.001</td></tr>
+          <tr><td>HHI concentration trend</td><td class="num">-47 / yr</td><td class="num">0.86</td><td class="num">&lt;0.001</td></tr>
+          <tr><td>DiD: Post × Treated (China)</td><td class="num">-0.984 log-USD</td><td class="num">0.96</td><td class="num">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-src">Methods: ordinary least squares, segmented (piecewise) regression at the 2018 breakpoint, difference-in-differences with country fixed effects, Herfindahl-Hirschman Index, and a composite 0-100 supplier-risk score. Annual chart series are reconstructed from the report's reported anchor points and trend coefficients for visualization.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About the Analyst</div>
+    <h2 class="h2">Mohammed Zumar Ali Hassan</h2>
+    <p class="lead">Supply chain and sourcing analyst specializing in strategic sourcing, supplier risk, and procurement analytics - the toolkit applied directly in this project, from Kraljic segmentation and game-theory market modeling to regression-based trade analysis.</p>
+
+    <div class="about-grid">
+      <div class="profile-card reveal">
+        <div class="big-av">ZA</div>
+        <div class="nm">Zumar Ali</div>
+        <div class="rl">MS Supply Chain Management (STEM) · UT Dallas</div>
+        <div class="contact">
+          <div><span class="k">Email</span><a href="mailto:zumaralihassan@gmail.com">zumaralihassan@gmail.com</a></div>
+          <div><span class="k">Phone</span><span>414-317-5496</span></div>
+          <div><span class="k">LinkedIn</span><a href="https://linkedin.com/in/zumarali15" target="_blank" rel="noopener">in/zumarali15</a></div>
+          <div><span class="k">Education</span><span>UT Dallas · GPA 3.66 · Dean's Excellence Scholarship · Expected Dec 2026</span></div>
+          <div><span class="k">Coursework</span><span>Purchasing, Sourcing &amp; Contract Management · Global Supply Chain Management · Operations Management · Global Transportation · Product Lifecycle Management · SAP &amp; AI in Supply Chain · Retail Operations</span></div>
+          <div><span class="k">Honors</span><span>Finalist "Student of the Year" 2025 · SCM Peer Mentor · Award-winning musician &amp; artist</span></div>
+        </div>
+        <a class="btn btn-primary" href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="margin-top:18px;width:100%;justify-content:center">⬇ Download résumé (PDF)</a>
+      </div>
+
+      <div class="reveal">
+        <div class="panel" style="margin-bottom:18px">
+          <h3 style="margin-bottom:16px">Experience</h3>
+          <div class="tl">
+            <div class="tl-item">
+              <div class="role">Supply Chain Research Assistant</div>
+              <div class="org">The University of Texas at Dallas</div>
+              <div class="when">Jun 2025 - Present</div>
+              <ul>
+                <li>Designed three procurement decision-support models (EOQ, Safety Stock, Demand-Based Replenishment) in Excel Solver informing sourcing and reorder decisions - bringing inventory cost down 22% and reorder accuracy up 18%.</li>
+                <li>Supported 70+ MBA students across two weekly TA sessions for Operations Management - improving average assessment scores from 71% to 84% and directly contributing to a 40% gain in analytical performance outcomes.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="role">Operations &amp; Logistics Analyst</div>
+              <div class="org">Amazon</div>
+              <div class="when">May 2023 - Aug 2024</div>
+              <ul>
+                <li>Diagnosed root causes behind 50+ daily supplier and 3PL exceptions across Amazon's North American network - cutting resolution time from 36 to 18 hours and equipping category teams to enforce SLA compliance with underperforming carriers.</li>
+                <li>Developed 5+ weekly supplier performance dashboards covering on-time delivery, fill rate, and lane bottlenecks across three logistics lanes - intelligence that fueled a 27% productivity gain and unlocked $200K in annual operational savings through procurement-led lane rebalancing.</li>
+                <li>Generated 3-4 weekly supplier scorecard reports on North American seller delivery data - translating findings into procurement and contract recommendations that raised supplier on-time rate from 87% to 94%.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="role">Supply Chain Analyst</div>
+              <div class="org">Cristal Constructions</div>
+              <div class="when">May 2021 - Apr 2023</div>
+              <ul>
+                <li>Delivered category spend analysis across $2.9M+ annual procurement spend (raw materials, electrical, plumbing) - surfacing $150K in sourcing leakage through should-cost and PPV modeling that triggered the renegotiation of three category contracts and a 25% drop in excess stock.</li>
+                <li>Engineered a supplier risk and qualification framework across 10+ vendors - scorecards, dual-source plans, and disruption models - driving sourcing decisions worth $720K in savings at 95% supply continuity.</li>
+                <li>Modeled inventory and purchasing patterns to recommend reorder and payment-term changes - trimming carrying cost $27K and cutting excess stock 18% via Lean / Six Sigma corrective actions.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="role">Sourcing Analyst Intern</div>
+              <div class="org">Nykaa</div>
+              <div class="when">Jan 2021 - May 2021</div>
+              <ul>
+                <li>Supported supplier negotiations across 20+ vendors and four product categories - applying Kraljic Matrix segmentation, competitive bidding analysis, and game-theory-based market modeling that contributed to $300K+ in cost savings within five months.</li>
+                <li>Executed end-to-end sourcing analytics across RFQ / RFP development, vendor due diligence, and supplier evaluation - compressing onboarding from 21 to 12 days and streamlining PO cycles across direct and third-party sourcing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px">
+          <h3 style="margin-bottom:14px">Featured projects</h3>
+          <div class="tl-item" style="margin-bottom:14px">
+            <div class="role" style="font-size:14px">Impact of Tariff Wars on Global Sourcing Strategies <span style="color:var(--faint);font-size:12px;font-weight:500">· Spring 2026</span></div>
+            <ul><li>Regression models in Excel and Python quantifying geopolitical impacts on trade data - identified a 32% import decline, visualized in Tableau dashboards. <b style="color:var(--cyan)">(This portfolio.)</b></li></ul>
+          </div>
+          <div class="tl-item" style="margin-bottom:0">
+            <div class="role" style="font-size:14px">Toyota SKU Demand Forecasting <span style="color:var(--faint);font-size:12px;font-weight:500">· Fall 2025</span></div>
+            <ul><li>ARIMA and Exponential Smoothing with AI-assisted demand analysis, validated with MAPE - reduced forecast error by 15%.</li></ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:16px">Technical skills</h3>
+          <div class="skill-grp"><div class="gl">Sourcing &amp; Negotiation</div>
+            <div class="skill-tags"><span>Strategic Sourcing</span><span>Kraljic Matrix</span><span>Should-Cost &amp; TCO</span><span>RFQ/RFP/RFI</span><span>Competitive Bidding</span><span>Contract Analysis</span><span>SLA Tracking</span></div></div>
+          <div class="skill-grp"><div class="gl">Category &amp; Supplier Management</div>
+            <div class="skill-tags"><span>Category Spend Analysis</span><span>SRM</span><span>Supplier Scorecards &amp; QBRs</span><span>Risk Assessment</span><span>Dual Sourcing</span><span>PPV Analysis</span></div></div>
+          <div class="skill-grp"><div class="gl">Procurement Operations</div>
+            <div class="skill-tags"><span>PO Management</span><span>MRP</span><span>EOQ / Safety Stock</span><span>Lean / Six Sigma</span><span>5-Why / Fishbone</span><span>SAP (ERP)</span></div></div>
+          <div class="skill-grp" style="margin-bottom:0"><div class="gl">AI &amp; Analytics</div>
+            <div class="skill-tags"><span>Python</span><span>Excel Solver</span><span>Tableau</span><span>AI-Assisted Procurement</span><span>Generative AI for Data Analysis</span><span>AI Forecasting</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:22px">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <h3 style="margin-bottom:2px">Full résumé</h3>
+          <p class="cap" style="margin-bottom:0">Mohammed Zumar Ali Hassan · Procurement &amp; Supply Chain</p>
+        </div>
+        <a class="btn btn-primary" href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="margin-left:auto">⬇ Download PDF</a>
+        <a class="btn btn-ghost" href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener">↗ Open in new tab</a>
+      </div>
+      <object data="Zumar-Ali-Resume.pdf" type="application/pdf" width="100%" height="780" style="border:1px solid var(--line);border-radius:10px;background:#0d1626">
+        <div style="padding:26px;color:var(--muted);font-size:14px">
+          Your browser can't display the embedded PDF.
+          <a href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="font-weight:700">Download the résumé (PDF) ↗</a>
+        </div>
+      </object>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-flex">
+    <div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:4px">Power Distribution Sourcing Risk &amp; Supplier Diversification Analysis</div>
+      Built by Zumar Ali · Dataset: USITC DataWeb · US Imports for Consumption · HTS 8501 + 8544 · 2016-2026
+      <div style="margin-top:8px"><a href="Trade-Analysis-Report.pdf" target="_blank" rel="noopener" style="font-weight:700">📄 Open the full 14-page report (PDF) ↗</a></div>
+    </div>
+    <a href="#" class="toplink">↑ Back to top</a>
+  </div>
+</footer>
+
+<div class="tooltip" id="tip"></div>
+
+<script>
+/* ============ SHARED CHART CONFIG ============ */
+const C={cyan:'#34d0e6',amber:'#f0b443',green:'#3ddc97',red:'#f06a5d',violet:'#a78bfa',blue:'#5b9cf0',muted:'#a6b5cf',line:'#303c59',faint:'#7a8caa'};
+Chart.defaults.color=C.muted;
+Chart.defaults.font.family="'Segoe UI',sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.plugins.tooltip.titleColor='#ffffff';
+Chart.defaults.plugins.tooltip.bodyColor='#dbe6f5';
+Chart.defaults.plugins.tooltip.borderColor='#3c4a6c';
+const grid={color:'rgba(140,160,200,.16)'},gridX={color:'rgba(140,160,200,.09)'};
+const years=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const baseOpts=(extra={})=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:16,font:{size:12}}},
+  tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,cornerRadius:8}},...extra});
+
+/* China imports segmented */
+new Chart(chChina,{type:'line',data:{labels:years,datasets:[
+  {label:'China imports ($B)',data:[5.98,6.45,6.92,5.70,4.46,4.60,4.68,4.75,4.83,4.90],borderColor:C.red,backgroundColor:'rgba(248,113,113,.12)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.red},
+  {label:'Pre-2018 trend',data:[5.98,6.45,6.92,null,null,null,null,null,null,null],borderColor:C.green,borderDash:[6,4],pointRadius:0,tension:0},
+  {label:'Post-2018 trend',data:[null,null,6.92,6.76,6.60,6.44,6.28,6.13,5.97,5.81],borderColor:C.amber,borderDash:[6,4],pointRadius:0,tension:0}
+]},options:baseOpts({scales:{y:{grid,title:{display:true,text:'$ Billions'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:gridX}}})});
+
+/* China share */
+new Chart(chShare,{type:'line',data:{labels:years,datasets:[
+  {label:'China share (%)',data:[22.1,20.8,19.3,18.0,16.6,15.0,13.4,11.9,11.0,10.0],borderColor:C.cyan,backgroundColor:'rgba(34,211,238,.12)',fill:true,tension:.25,pointRadius:3,pointBackgroundColor:C.cyan}
+]},options:baseOpts({plugins:{legend:{display:false},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.parsed.y+'% share'}}},scales:{y:{grid,ticks:{callback:v=>v+'%'},min:0,max:25},x:{grid:gridX}}})});
+
+/* Mexico vs China */
+new Chart(chMexChina,{type:'line',data:{labels:years,datasets:[
+  {label:'Mexico ($B)',data:[12.5,13.6,14.7,15.7,16.5,17.3,18.6,19.8,20.9,22.0],borderColor:C.amber,backgroundColor:'rgba(251,191,36,.10)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.amber},
+  {label:'China ($B)',data:[5.98,6.45,6.92,5.70,4.46,4.60,4.68,4.75,4.83,4.90],borderColor:C.red,backgroundColor:'rgba(248,113,113,.06)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.red}
+]},options:baseOpts({scales:{y:{grid,title:{display:true,text:'$ Billions'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:gridX}}})});
+
+/* China-alternatives indexed */
+const grow=(end)=>{const out=[];for(let i=0;i<10;i++){out.push(Math.round(100*Math.pow(end/100,i/9)));}return out;};
+new Chart(chAlt,{type:'line',data:{labels:years,datasets:[
+  {label:'India',data:grow(782),borderColor:C.violet,tension:.3,pointRadius:2,borderWidth:2},
+  {label:'Malaysia',data:grow(669),borderColor:C.cyan,tension:.3,pointRadius:2,borderWidth:2},
+  {label:'Vietnam',data:grow(562),borderColor:C.amber,tension:.3,pointRadius:2,borderWidth:2},
+  {label:'Thailand',data:grow(371),borderColor:C.green,tension:.3,pointRadius:2,borderWidth:2},
+  {label:'Indonesia',data:grow(303),borderColor:C.blue,tension:.3,pointRadius:2,borderWidth:2},
+  {label:'Philippines',data:grow(186),borderColor:C.red,tension:.3,pointRadius:2,borderWidth:2}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:10,font:{size:11}}}},scales:{y:{grid,title:{display:true,text:'Index (2016=100)'}},x:{grid:gridX}}})});
+
+/* HHI */
+new Chart(chHHI,{type:'line',data:{labels:years,datasets:[
+  {label:'HHI',data:[2685,2638,2602,2560,2515,2470,2420,2360,2300,2245],borderColor:C.cyan,backgroundColor:'rgba(34,211,238,.10)',fill:true,tension:.25,pointRadius:3,pointBackgroundColor:C.cyan},
+  {label:'Highly-concentrated threshold (2,500)',data:Array(10).fill(2500),borderColor:C.red,borderDash:[6,5],pointRadius:0,borderWidth:1.5},
+  {label:'Moderate threshold (1,500)',data:Array(10).fill(1500),borderColor:C.green,borderDash:[6,5],pointRadius:0,borderWidth:1.5}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:10,font:{size:11}}}},scales:{y:{grid,min:1200,max:2800},x:{grid:gridX}}})});
+
+/* Top suppliers bar */
+new Chart(chTop,{type:'bar',data:{labels:['Mexico','China','Vietnam','Japan','Germany','Canada','Taiwan','Others'],datasets:[
+  {label:'2025 share (%)',data:[45.0,10.0,6.8,3.8,3.0,2.2,1.6,27.6],
+   backgroundColor:[C.amber,C.red,C.amber,C.green,C.green,C.green,C.cyan,'#4a577d'],borderRadius:6}
+]},options:baseOpts({indexAxis:'y',plugins:{legend:{display:false},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.parsed.x+'% of 2025 imports'}}},scales:{x:{grid,ticks:{callback:v=>v+'%'},max:50},y:{grid:gridX}}})});
+
+/* Longitude concentration band - scatter */
+const lonData=[
+  {c:'Canada',lon:-106,r:8.8,sh:2.2,col:C.green},
+  {c:'Mexico',lon:-102,r:32.8,sh:45.0,col:C.red},
+  {c:'Germany',lon:10,r:10.7,sh:3.0,col:C.green},
+  {c:'India',lon:78,r:7.5,sh:5.0,col:C.green},
+  {c:'Thailand',lon:101,r:6.5,sh:2.0,col:C.cyan},
+  {c:'Malaysia',lon:102,r:5.5,sh:1.0,col:C.green},
+  {c:'China',lon:104,r:20.5,sh:10.0,col:C.amber},
+  {c:'Indonesia',lon:113,r:5.0,sh:1.0,col:C.green},
+  {c:'Vietnam',lon:108,r:9.0,sh:6.8,col:C.amber},
+  {c:'Taiwan',lon:121,r:14.0,sh:1.6,col:C.cyan},
+  {c:'Philippines',lon:122,r:4.5,sh:1.0,col:C.green},
+  {c:'Japan',lon:138,r:8.0,sh:3.8,col:C.green}
+];
+new Chart(chLon,{type:'bubble',data:{datasets:[{
+  data:lonData.map(d=>({x:d.lon,y:d.r,r:Math.max(6,Math.sqrt(d.sh)*4),meta:d})),
+  backgroundColor:lonData.map(d=>d.col+'cc'),borderColor:lonData.map(d=>d.col),borderWidth:1.5
+}]},options:baseOpts({plugins:{legend:{display:false},
+  tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:11,callbacks:{
+    label:c=>{const m=c.raw.meta;return [m.c,'Longitude: '+m.lon+'°','2025 share: '+m.sh+'%','Risk score: '+m.r];}}}},
+  scales:{x:{grid,min:-130,max:160,title:{display:true,text:'Longitude (°) - West ◀  ▶ East'},ticks:{callback:v=>v+'°',stepSize:30}},
+          y:{grid,min:0,max:38,title:{display:true,text:'Composite risk score'}}}})});
+
+/* annotate region bands via plugin-free overlay omitted; tooltips carry detail */
+
+/* ============ WORLD RISK GLOBE (auto-rotating orthographic) ============ */
+(function(){
+  const svg=document.getElementById('worldmap');
+  const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const W=980,H=600,R=215,cx=490,cy=292,D2R=Math.PI/180,lat0=18*D2R;
+  const tip=document.getElementById('tip');
+
+  // ---- defs ----
+  const defs=el('defs',{});
+  defs.innerHTML=`
+   <radialGradient id="ocean" cx="40%" cy="30%" r="80%">
+     <stop offset="0%" stop-color="#2a4d7a"/><stop offset="52%" stop-color="#173258"/><stop offset="100%" stop-color="#0b1a33"/>
+   </radialGradient>
+   <radialGradient id="atmos" cx="50%" cy="50%" r="50%">
+     <stop offset="74%" stop-color="#34d0e6" stop-opacity="0"/><stop offset="90%" stop-color="#34d0e6" stop-opacity="0.30"/><stop offset="100%" stop-color="#34d0e6" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="sheen" cx="33%" cy="26%" r="62%">
+     <stop offset="0%" stop-color="#ffffff" stop-opacity="0.20"/><stop offset="42%" stop-color="#ffffff" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="shade" cx="72%" cy="76%" r="68%">
+     <stop offset="55%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#04101f" stop-opacity="0.55"/>
+   </radialGradient>
+   <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#3c5374"/><stop offset="100%" stop-color="#2a3d5a"/>
+   </linearGradient>
+   <filter id="nodeglow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>`;
+  svg.appendChild(defs);
+
+  // ---- static backdrop: starfield + atmosphere (drawn once) ----
+  const bg=el('g',{});
+  let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  for(let i=0;i<140;i++){const x=rnd()*W,y=rnd()*H,dx=x-cx,dy=y-cy;
+    if(Math.hypot(dx,dy)<R+24)continue; // keep stars outside the globe
+    bg.appendChild(el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:(rnd()*1.3+0.2).toFixed(2),fill:'#cfe0ff','fill-opacity':(rnd()*0.6+0.12).toFixed(2)}));}
+  svg.appendChild(bg);
+  svg.appendChild(el('circle',{cx,cy,r:R+30,fill:'url(#atmos)'}));
+  let layer=el('g',{});svg.appendChild(layer);
+
+  // ---- data ----
+  const sup=[
+    {c:'Mexico',lon:-102,lat:23,sh:45.0,risk:32.8,col:C.red,flag:'HIGH - single-source exposure'},
+    {c:'China',lon:104,lat:35,sh:10.0,risk:20.5,col:C.amber,flag:'ELEVATED - reliant + declining'},
+    {c:'Vietnam',lon:108,lat:14,sh:6.8,risk:9.0,col:C.amber,flag:'Tier-1 alternative'},
+    {c:'Japan',lon:138,lat:36,sh:3.8,risk:8.0,col:C.green,flag:'LOW'},
+    {c:'Germany',lon:10,lat:51,sh:3.0,risk:10.7,col:C.green,flag:'LOW'},
+    {c:'Canada',lon:-106,lat:56,sh:2.2,risk:8.8,col:C.green,flag:'LOW'},
+    {c:'India',lon:78,lat:21,sh:5.0,risk:7.5,col:C.green,flag:'Tier-2 second source'},
+    {c:'Taiwan',lon:121,lat:23.5,sh:1.6,risk:14.0,col:C.cyan,flag:'WATCH - geopolitical'},
+    {c:'Thailand',lon:101,lat:15,sh:2.0,risk:6.5,col:C.cyan,flag:'Tier-2 second source'},
+    {c:'Malaysia',lon:102,lat:4,sh:1.0,risk:5.5,col:C.green,flag:'Emerging'},
+    {c:'Indonesia',lon:113,lat:-2,sh:1.0,risk:5.0,col:C.green,flag:'Emerging'},
+    {c:'Philippines',lon:122,lat:12,sh:1.0,risk:4.5,col:C.green,flag:'Emerging'}
+  ];
+  const continents=[
+    [[-168,65],[-140,71],[-95,71],[-58,52],[-66,45],[-80,40],[-97,28],[-105,30],[-118,33],[-126,40],[-150,59],[-168,65]],
+    [[-118,32],[-106,23],[-95,17],[-84,10],[-90,15],[-104,19],[-112,24]],
+    [[-80,9],[-62,5],[-48,-6],[-58,-22],[-72,-20],[-79,-5]],
+    [[88,52],[108,54],[125,50],[122,40],[120,30],[110,21],[100,23],[90,33],[84,44]],
+    [[97,22],[106,17],[109,11],[104,9],[99,8],[97,15]],
+    [[95,6],[118,3],[141,-3],[150,-9],[120,-10],[100,-3]],
+    [[129,31],[140,37],[143,43],[137,34]],
+    [[113,-12],[135,-12],[151,-25],[140,-38],[120,-35],[113,-22]],
+    [[-12,58],[28,60],[42,48],[20,36],[-8,36],[-10,46]],
+    [[12,34],[42,30],[50,12],[40,-8],[14,4],[8,22]]
+  ];
+  const clamp=p=>{const dx=p.x-cx,dy=p.y-cy,m=Math.hypot(dx,dy)||1;return{x:cx+dx/m*R,y:cy+dy/m*R};};
+
+  function draw(l0deg,t){
+    const l0=l0deg*D2R;
+    const proj=(lon,lat)=>{lon*=D2R;lat*=D2R;
+      const cosc=Math.sin(lat0)*Math.sin(lat)+Math.cos(lat0)*Math.cos(lat)*Math.cos(lon-l0);
+      const x=R*Math.cos(lat)*Math.sin(lon-l0),y=R*(Math.cos(lat0)*Math.sin(lat)-Math.sin(lat0)*Math.cos(lat)*Math.cos(lon-l0));
+      return {x:cx+x,y:cy-y,front:cosc>=0};};
+    const g=el('g',{});
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'url(#ocean)',stroke:'#3c5887','stroke-width':1.2}));
+    // graticule
+    const gl=p=>{if(p.length<2)return;g.appendChild(el('path',{d:p.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join(' '),fill:'none',stroke:'#3a547f','stroke-width':0.7,'stroke-opacity':0.5}));};
+    for(let lon=-180;lon<180;lon+=30){const p=[];for(let la=-85;la<=85;la+=5){const q=proj(lon,la);if(q.front)p.push(q);}gl(p);}
+    for(let la=-60;la<=60;la+=30){const p=[];for(let lon=-180;lon<=180;lon+=5){const q=proj(lon,la);if(q.front)p.push(q);}gl(p);}
+    // continents
+    continents.forEach(poly=>{const fr=poly.map(([lo,la])=>proj(lo,la).front);if(fr.filter(Boolean).length<2)return;
+      const pp=poly.map(([lo,la])=>{const q=proj(lo,la);return q.front?q:clamp(q);});
+      g.appendChild(el('path',{d:pp.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join(' ')+' Z',fill:'url(#land)',stroke:'#5d7ca6','stroke-width':0.8,'stroke-opacity':0.6,'stroke-linejoin':'round'}));});
+    // sheen + shadow + rim
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'url(#shade)'}));
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'url(#sheen)'}));
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#0b1626','stroke-width':1.4,'stroke-opacity':0.5}));
+    const US=proj(-98,39);
+    // animated trade-flow arcs
+    sup.forEach(s=>{const p=proj(s.lon,s.lat);if(!p.front||!US.front||s.sh<3)return;
+      const mx=(p.x+US.x)/2,my=(p.y+US.y)/2,vx=mx-cx,vy=my-cy,vm=Math.hypot(vx,vy)||1,lift=58+s.sh*1.3,qx=mx+vx/vm*lift,qy=my+vy/vm*lift;
+      g.appendChild(el('path',{d:`M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${US.x.toFixed(1)} ${US.y.toFixed(1)}`,fill:'none',
+        stroke:s.col,'stroke-width':Math.max(1.2,s.sh/15),'stroke-opacity':0.6,'stroke-linecap':'round','stroke-dasharray':'1 8','stroke-dashoffset':(-t*0.05).toFixed(1)}));});
+    // US node
+    if(US.front){g.appendChild(el('circle',{cx:US.x,cy:US.y,r:13,fill:'#eef3fb','fill-opacity':0.12,filter:'url(#nodeglow)'}));
+      g.appendChild(el('circle',{cx:US.x,cy:US.y,r:6,fill:'#eef3fb',stroke:'#0b1626','stroke-width':1.5}));
+      g.appendChild(el('text',{x:US.x,y:US.y-14,fill:'#eef3fb','font-size':11.5,'text-anchor':'middle','font-weight':800,'paint-order':'stroke',stroke:'#0b1626','stroke-width':3,'stroke-linejoin':'round'})).textContent='USA · importer';}
+    // supplier nodes (front hemisphere, pulsing halo)
+    const pulse=1+Math.sin(t*0.004)*0.14;
+    sup.forEach(s=>{const p=proj(s.lon,s.lat);if(!p.front)return;
+      const r=Math.max(6,Math.sqrt(s.sh)*3.4);
+      g.appendChild(el('circle',{cx:p.x,cy:p.y,r:((r+5)*pulse).toFixed(1),fill:s.col,'fill-opacity':0.20,filter:'url(#nodeglow)'}));
+      const cir=el('circle',{cx:p.x,cy:p.y,r:r.toFixed(1),fill:s.col+'cc',stroke:'#0b1626','stroke-width':1.3,class:'bub'});
+      g.appendChild(cir);
+      g.appendChild(el('text',{x:p.x,y:p.y+r+11,fill:'#d4e0f2','font-size':9.5,'text-anchor':'middle','font-weight':700,'paint-order':'stroke',stroke:'#0d1d38','stroke-width':2.6,'stroke-linejoin':'round'})).textContent=s.c;
+      cir.addEventListener('mousemove',e=>{tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-10)+'px';
+        tip.innerHTML='<b>'+s.c+'</b><br>2025 share: '+s.sh+'%<br>Risk score: '+s.risk+'<br>'+s.flag;});
+      cir.addEventListener('mouseleave',()=>tip.style.opacity=0);
+    });
+    g.appendChild(el('text',{x:cx,y:cy+R+32,fill:C.faint,'font-size':10.5,'text-anchor':'middle'})).textContent='Auto-rotating orthographic globe · node size ∝ 2025 share · dotted arcs = import flow to the US · hover to pause';
+    svg.replaceChild(g,layer);layer=g;
+  }
+
+  // ---- animation loop (pause on hover) ----
+  let lon0deg=-150,last=0,spin=true;
+  svg.addEventListener('pointerenter',()=>spin=false);
+  svg.addEventListener('pointerleave',()=>{spin=true;tip.style.opacity=0;});
+  function loop(ts){if(!last)last=ts;const dt=ts-last;last=ts;
+    if(spin){lon0deg+=dt*0.007;if(lon0deg>180)lon0deg-=360;draw(lon0deg,ts);}
+    requestAnimationFrame(loop);}
+  draw(lon0deg,0);
+  requestAnimationFrame(loop);
+})();
+
+/* ============ SCROLL REVEAL ============ */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
