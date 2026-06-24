@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decoupling or Disguise? The Great Trade Rerouting - Zumar Ali</title>
+<meta name="description" content="Has US-China trade really declined, or just changed shape through proxy trade and transshipment via Mexico, Vietnam and ASEAN? An evidence-driven analysis by Zumar Ali.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#151d30; --bg2:#1a2238; --panel:#1e2742; --panel2:#27314f;
+  --line:#303c59; --line2:#3c4a6c;
+  --ink:#eef3fb; --muted:#a6b5cf; --faint:#7a8caa;
+  --cyan:#34d0e6; --cyan2:#1397b8; --amber:#f0b443; --amber2:#c4892a;
+  --green:#3ddc97; --red:#f06a5d; --violet:#a78bfa; --blue:#5b9cf0;
+  --mexico:#f0b443; --china:#f06a5d; --shadow:0 12px 34px rgba(0,0,0,.38);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#22304f 0%,transparent 60%),
+             radial-gradient(900px 500px at 0% 10%,#1b2a42 0%,transparent 55%),
+             var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cyan);color:#0b1322}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(21,29,48,.86);border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.3px;font-size:15px;display:flex;align-items:center;gap:10px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--red));box-shadow:0 0 14px var(--cyan)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:var(--muted);font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;transition:.2s}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+
+/* ---------- HERO ---------- */
+.hero{padding:74px 0 48px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cyan);border:1px solid var(--line2);padding:6px 14px;border-radius:999px;background:var(--panel)}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:22px 0 14px;font-weight:800;letter-spacing:-.5px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--cyan2),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:17px;color:var(--muted);max-width:780px}
+.hero .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.hero .meta div{font-size:12.5px;color:var(--faint)}
+.hero .meta b{display:block;color:var(--ink);font-size:20px;font-weight:800;margin-bottom:2px}
+.hero .meta b span{font-size:13px;color:var(--cyan)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;padding:12px 20px;border-radius:10px;transition:.2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(100deg,var(--cyan2),var(--amber2));color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-ghost{background:var(--panel);border:1px solid var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan2)}
+.byline{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cyan2),var(--amber2));
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#04121a;box-shadow:var(--shadow)}
+.byline .who{font-size:14px;font-weight:700}
+.byline .who span{display:block;font-size:12px;color:var(--faint);font-weight:500}
+
+/* ---------- SECTION ---------- */
+section{padding:54px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.h2{font-size:clamp(23px,3.2vw,32px);font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+.lead{color:var(--muted);max-width:840px;font-size:15.5px;margin-bottom:26px}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.card.pad{padding:22px 24px}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:600}
+.kpi .d{font-size:11.5px;color:var(--faint);margin-top:6px}
+.kpi .chip{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.up{color:var(--green);background:rgba(52,211,153,.12)}
+.down{color:var(--red);background:rgba(248,113,113,.12)}
+.flat{color:var(--cyan);background:rgba(34,211,238,.12)}
+.accent-l{border-left:3px solid var(--cyan)}
+.accent-r{border-left:3px solid var(--red)}
+.accent-a{border-left:3px solid var(--amber)}
+
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.panel .cap{font-size:12.5px;color:var(--faint);margin-bottom:16px}
+.chart-box{position:relative;height:320px}
+.chart-box.tall{height:380px}
+
+/* ---------- TABLE ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);font-weight:700}
+td{color:var(--ink)}
+tbody tr:hover{background:var(--panel2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.b-high{color:#fff;background:var(--red)}
+.b-elev{color:#1a1205;background:var(--amber)}
+.b-low{color:var(--green);background:rgba(52,211,153,.14)}
+.b-mid{color:var(--cyan);background:rgba(34,211,238,.14)}
+
+/* ---------- MAP ---------- */
+.map-wrap{position:relative}
+.maplegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}
+.maplegend i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.tooltip{position:fixed;pointer-events:none;z-index:99;background:#0c1c33;color:#eaf1fb;border:1px solid #2c4a6e;
+  border-radius:9px;padding:9px 12px;font-size:12px;opacity:0;transition:opacity .12s;box-shadow:var(--shadow);max-width:240px}
+.tooltip b{color:#4cd0e6}
+.bub{cursor:pointer;transition:.15s}
+.bub:hover{stroke:#fff;stroke-width:2}
+
+/* ---------- KRALJIC / QUADRANT ---------- */
+.kraljic{display:grid;grid-template-columns:54px 1fr 1fr;grid-template-rows:auto 1fr 1fr 54px;gap:0;
+  min-height:520px;margin-top:8px}
+.kq{border:1px solid var(--line);position:relative;padding:16px;min-height:200px;cursor:default}
+.kq h4{font-size:14px;font-weight:800;letter-spacing:.3px}
+.kq .desc{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kq.q-lev{background:linear-gradient(160deg,rgba(248,113,113,.10),transparent)}
+.kq.q-str{background:linear-gradient(160deg,rgba(251,191,36,.12),transparent)}
+.kq.q-non{background:linear-gradient(160deg,rgba(96,165,250,.08),transparent)}
+.kq.q-bot{background:linear-gradient(160deg,rgba(52,211,153,.08),transparent)}
+.kpill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;margin:5px 5px 0 0;cursor:default;transition:.15s}
+.kpill:hover{border-color:var(--cyan);color:var(--cyan)}
+.kpill .sh{font-size:10px;color:var(--faint)}
+.axis-y{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint)}
+.axis-x{grid-column:2/4;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint)}
+.axis-top{grid-column:2/4;display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);padding:0 16px 6px}
+
+/* ---------- GAME THEORY ---------- */
+.gt-matrix{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.gt-matrix th,.gt-matrix td{border:1px solid var(--line);text-align:center;padding:0}
+.gt-matrix .corner{background:transparent;border:none}
+.gt-matrix .hdr{background:var(--panel2);font-size:11.5px;color:var(--muted);padding:9px;font-weight:700}
+.cell{padding:16px 12px;cursor:default;transition:.15s;position:relative}
+.cell .pay{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.cell .note{font-size:10.5px;color:var(--muted);margin-top:4px;display:block}
+.cell.nash{background:rgba(248,113,113,.14);box-shadow:inset 0 0 0 2px var(--red)}
+.cell.pareto{background:rgba(52,211,153,.12);box-shadow:inset 0 0 0 2px var(--green)}
+.cell.win{background:rgba(34,211,238,.08)}
+.cell:hover{background:var(--panel2)}
+.gt-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;margin-left:8px}
+
+/* ---------- SCOREBOARD ---------- */
+.scoreboard{display:grid;grid-template-columns:1fr 56px 1fr;gap:0;margin-top:8px}
+@media(max-width:680px){.scoreboard{grid-template-columns:1fr}}
+.sb-col{padding:4px 0}
+.sb-head{font-size:14px;font-weight:800;letter-spacing:.3px;padding:10px 14px;border-radius:10px;margin-bottom:10px;text-align:center}
+.sb-us{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(34,211,238,.04));border:1px solid var(--cyan2);color:var(--cyan)}
+.sb-cn{background:linear-gradient(135deg,rgba(240,106,93,.18),rgba(240,106,93,.04));border:1px solid var(--china);color:var(--red)}
+.sb-row{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.sb-row .t{font-size:13px;font-weight:700;color:var(--ink)}
+.sb-row .s{font-size:11.5px;color:var(--muted);margin-top:3px}
+.sb-vs{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--faint)}
+.sb-meter{height:5px;border-radius:3px;background:var(--panel2);margin-top:8px;overflow:hidden}
+.sb-meter i{display:block;height:100%;border-radius:3px}
+
+/* ---------- VERDICT ---------- */
+.verdict{background:linear-gradient(145deg,rgba(167,139,250,.12),rgba(34,211,238,.05));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden}
+.verdict::before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+.verdict .q{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--violet);margin-bottom:8px}
+.verdict .a{font-size:clamp(18px,2.4vw,24px);font-weight:800;line-height:1.3;letter-spacing:-.3px;margin-bottom:12px}
+.verdict p{color:var(--muted);font-size:14.5px;max-width:880px}
+.verdict .who-wins{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.winchip{font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel)}
+.winchip b{color:var(--ink)}
+
+/* ---------- RECS ---------- */
+.acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--panel)}
+.acc summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:14px}
+.acc summary::-webkit-details-marker{display:none}
+.acc .n{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--cyan2),var(--amber2));
+  color:#04121a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.acc summary .arr{margin-left:auto;color:var(--faint);transition:.2s}
+.acc[open] summary .arr{transform:rotate(90deg);color:var(--cyan)}
+.acc .body{padding:0 20px 18px 60px;color:var(--muted);font-size:14px}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:26px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.profile-card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:26px;text-align:center;align-self:start;position:sticky;top:80px}
+.profile-card .big-av{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--cyan2),var(--amber2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#04121a;box-shadow:var(--shadow)}
+.profile-card .nm{font-size:19px;font-weight:800}
+.profile-card .rl{font-size:13px;color:var(--cyan);margin:4px 0 14px;font-weight:600}
+.profile-card .contact{font-size:12.5px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);padding-top:14px;text-align:left}
+.profile-card .contact div{display:flex;gap:8px}
+.profile-card .contact .k{color:var(--faint);min-width:62px}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px var(--bg)}
+.tl-item .role{font-size:15px;font-weight:700}
+.tl-item .org{font-size:13px;color:var(--cyan);font-weight:600}
+.tl-item .when{font-size:11.5px;color:var(--faint);margin:2px 0 8px}
+.tl-item ul{margin:0 0 0 16px;color:var(--muted);font-size:13px}
+.tl-item li{margin-bottom:4px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.skill-tags span{font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);padding:4px 10px;border-radius:7px;color:var(--muted)}
+.skill-grp{margin-bottom:14px}
+.skill-grp .gl{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:7px}
+
+/* ---------- MISC ---------- */
+.callout{border-left:3px solid var(--amber);background:linear-gradient(90deg,rgba(251,191,36,.08),transparent);
+  padding:14px 18px;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink);margin-top:18px}
+.callout b{color:var(--amber)}
+.callout.cy{border-color:var(--cyan)}
+.callout.cy b{color:var(--cyan)}
+.callout.rd{border-color:var(--red)}
+.callout.rd b{color:var(--red)}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.minipill{font-size:12px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+.flowmap{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.flownode{font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel)}
+.flownode.cn{border-color:var(--china);color:var(--red)}
+.flownode.mid{border-color:var(--amber2);color:var(--amber)}
+.flownode.us{border-color:var(--cyan2);color:var(--cyan)}
+.flowarrow{color:var(--faint);font-size:18px;font-weight:800}
+.src-list{columns:2;column-gap:30px;font-size:12.5px;color:var(--muted)}
+@media(max-width:680px){.src-list{columns:1}}
+.src-list a{display:block;padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+.foot-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.toplink{font-size:12px;color:var(--cyan);font-weight:600}
+.note-src{font-size:11.5px;color:var(--faint);margin-top:10px;font-style:italic}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>Proxy Trade &amp; the Great Rerouting</div>
+    <div class="nav-links">
+      <a href="#verdict">Verdict</a>
+      <a href="#paradox">The Paradox</a>
+      <a href="#mexico">Mexico</a>
+      <a href="#asean">ASEAN Channel</a>
+      <a href="#map">Reroute Map</a>
+      <a href="#connectors">Connectors</a>
+      <a href="#illusion">Statistical Illusion</a>
+      <a href="#strategy">Strategy Map</a>
+      <a href="#chicken">Chicken Game</a>
+      <a href="#implications">Implications</a>
+      <a href="#about">Analyst</a>
+      <a href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="color:var(--cyan)">Résumé &#8599;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Independent Geo-Economic Trade Analysis</span>
+    <h1>Decoupling or Disguise?<br><span class="grad">The Great Trade Rerouting</span></h1>
+    <p class="sub">US-China trade looks like it collapsed - the bilateral goods deficit fell from a $382B peak to $202B. But over the same window China's surplus with the <i>world</i> hit a record $1.19 trillion, and the total US deficit barely moved. This portfolio tests one question with credible, primary-source data: has the trade really gone away, or has it just changed shape - routed through Mexico, Vietnam and ASEAN under a proxy-trade strategy?</p>
+    <div class="meta">
+      <div><b>$382B <span>&#8594;</span> $202B</b>US-China goods deficit, 2022 peak to 2025</div>
+      <div><b>$1.19T</b>China's record global surplus, 2025</div>
+      <div><b>~30%+</b>est. understatement of US imports from China</div>
+      <div><b>12+</b>connector economies analyzed</div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#verdict">Jump to the verdict &#8595;</a>
+      <a class="btn btn-ghost" href="Trade-Rerouting-Report.pdf" target="_blank" rel="noopener">&#128196; Read the full report (PDF)</a>
+    </div>
+    <div class="byline">
+      <div class="avatar">ZA</div>
+      <div class="who">Zumar Ali
+        <span>Sourcing &amp; Trade Analyst &middot; Sources: US Census/BEA, NY Fed, IMF, PIIE, Brookings, CSIS</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ VERDICT ============ -->
+<section id="verdict">
+  <div class="wrap">
+    <div class="eyebrow">The Bottom Line, Up Front</div>
+    <h2 class="h2">The trade did not disappear - it put on a disguise</h2>
+    <p class="lead">Three findings, each from official or peer-reviewed sources, settle the core question. Direct US-China trade genuinely shrank. But China's global dominance grew, and a large and rising share of what looks like "diversification" is Chinese value re-entering the US one country removed. The decoupling is real on paper and partial in reality.</p>
+
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="card kpi accent-r reveal">
+        <span class="chip down">-47%</span>
+        <div class="v">$202B</div>
+        <div class="l">US-China goods deficit, 2025</div>
+        <div class="d">Down from $382B peak in 2022 &middot; Census/BEA</div>
+      </div>
+      <div class="card kpi accent-a reveal">
+        <span class="chip up">+20%</span>
+        <div class="v">$1.19T</div>
+        <div class="l">China's surplus with the world, 2025</div>
+        <div class="d">Record high, up from ~$1.0T &middot; NY Fed</div>
+      </div>
+      <div class="card kpi accent-l reveal">
+        <span class="chip flat">~unchanged</span>
+        <div class="v">$1.2T</div>
+        <div class="l">Total US trade deficit, 2025</div>
+        <div class="d">Barely moved 2024&#8594;2025 &middot; NY Fed</div>
+      </div>
+      <div class="card kpi accent-l reveal">
+        <span class="chip down">$70B</span>
+        <div class="v">HS 84/85</div>
+        <div class="l">Deficit shifted China&#8594;ASEAN</div>
+        <div class="d">-$70B China, +$80B ASEAN &middot; NY Fed</div>
+      </div>
+    </div>
+
+    <div class="verdict reveal">
+      <div class="q">So who is actually winning the chicken game?</div>
+      <div class="a">On points, China is ahead - but no one has "won," and the connector countries are the real short-term beneficiaries while carrying the most long-term risk.</div>
+      <p>The United States won the <b>optics and the revenue</b>: a headline-shrinking bilateral deficit, tariff income, and a genuine drop in <i>direct</i> Chinese imports. China won the <b>structure and the leverage</b>: a record global surplus, rising share of world exports (about one in seven dollars), command of advanced manufacturing (roughly a quarter of world EV exports, half of batteries, three-quarters of solar modules), and a rare-earths chokepoint it has now openly weaponized (about 70% of mining, 90% of processing). The connector economies - Vietnam, Mexico and ASEAN - captured the redirected volume, but most of that value still originates in China, leaving them exposed when Washington closes the back doors. It is less a victory than a stalemate that quietly favors Beijing.</p>
+      <div class="who-wins">
+        <span class="winchip">&#127947; Short-term winner: <b>Connector economies</b> (Vietnam, Mexico)</span>
+        <span class="winchip">&#9819; Strategic edge: <b>China</b> (surplus, supply-chain &amp; rare-earth leverage)</span>
+        <span class="winchip">&#128176; Optics &amp; revenue: <b>United States</b> (lower bilateral deficit, tariff income)</span>
+        <span class="winchip">&#9888; Most exposed: <b>The connectors</b> (whoever the tariffs target next)</span>
+      </div>
+    </div>
+    <p class="note-src">Every figure on this page is sourced in the Methodology &amp; Sources section. Annual chart series are reconstructed from reported anchor points where a continuous official series is not public, and are labeled as such.</p>
+  </div>
+</section>
+
+<!-- ============ THE PARADOX ============ -->
+<section id="paradox">
+  <div class="wrap">
+    <div class="eyebrow">The Central Paradox</div>
+    <h2 class="h2">Bilateral trade fell. Global dominance rose. Both are true.</h2>
+    <p class="lead">If the US and China were truly decoupling, China's exports should be shrinking. Instead, US-China bilateral trade fell while China's surplus with the rest of the world climbed to an all-time record. The gap between those two lines is the entire story: trade that used to move directly from China to the US now moves through somewhere else first.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>The diverging lines</h3>
+        <p class="cap">US-China goods deficit (falling) vs China's surplus with the world (rising), $B</p>
+        <div class="chart-box"><canvas id="chParadox"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>What the bilateral drop actually was</h3>
+        <p class="cap">US goods trade with China, 2025 vs 2024 &middot; Census/BEA</p>
+        <div class="chart-box"><canvas id="chBilateral"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--red)">$308B</div><div class="l">US imports from China, 2025</div><div class="d">Down 29.7% from 2024</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--amber)">$106B</div><div class="l">US exports to China, 2025</div><div class="d">Down 25.8% &middot; soybeans frozen</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--cyan)">15.9%</div><div class="l">China share of world exports</div><div class="d">~1 in 7 export dollars (2024)</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--green)">25 / 48 / 72%</div><div class="l">China share of EV / battery / solar exports</div><div class="d">Advanced-manufacturing grip (2024)</div></div></div>
+    </div>
+    <div class="callout cy"><b>Read it this way:</b> a falling bilateral number is not the same as a falling dependence. The US bought less <i>directly</i> from China while the world - and indirectly the US - became more reliant on Chinese output, not less.</div>
+  </div>
+</section>
+
+<!-- ============ MEXICO ============ -->
+<section id="mexico">
+  <div class="wrap">
+    <div class="eyebrow">Proxy Channel No. 1 - The Nearshore Back Door</div>
+    <h2 class="h2">Is the US-Mexico boom actually Chinese trade in disguise?</h2>
+    <p class="lead">In 2023 Mexico overtook China as the top source of US imports for the first time in over two decades. The timing - right as Section 301 tariffs bit - made Mexico the prime suspect for a Chinese "back door." The data give a split verdict: the back door is real but smaller than the headlines suggest, and Washington and Mexico City are now bolting it shut.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>The crossover</h3>
+        <p class="cap">US goods imports from Mexico vs China, $B &middot; Mexico passes China in 2023</p>
+        <div class="chart-box"><canvas id="chMexChina"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Chinese money chased the tariff arbitrage - then fled</h3>
+        <p class="cap">Chinese FDI into Mexico, $B/yr &middot; peak 2024, then -80% under US/Mexico pressure</p>
+        <div class="chart-box"><canvas id="chFDI"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:18px">
+      <div class="panel reveal">
+        <h3>The case FOR "Chinese back door"</h3>
+        <ul style="margin-left:16px;color:var(--muted);font-size:13.5px;line-height:1.85">
+          <li>Chinese FDI into Mexico surged to a record <b style="color:var(--ink)">$3.0B</b> in 2024; <b style="color:var(--ink)">43%</b> went into autos and auto parts.</li>
+          <li>One border state, Nuevo Le&oacute;n (140 miles from Texas), pulled nearly half of China's 2023 inflows.</li>
+          <li>BYD and other Chinese firms announced industrial parks aimed squarely at the US market.</li>
+          <li>Mexico's advanced-tech exports carry lower domestic content - much of the value arrives from East Asia.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>The case AGAINST</h3>
+        <ul style="margin-left:16px;color:var(--muted);font-size:13.5px;line-height:1.85">
+          <li>Mexican manufactured exports to the US are about <b style="color:var(--ink)">51% domestic value-added</b> (OECD TiVA) - real production, not relabeling.</li>
+          <li>The Dallas Fed concludes China is still a <b style="color:var(--ink)">"modest player"</b> in US-Mexico trade despite the scrutiny.</li>
+          <li>The auto recovery from the chip shortage explains much of the import surge on its own.</li>
+          <li>USMCA's 75% regional rules-of-origin already constrain pure transshipment in vehicles.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>The door is closing</h3>
+        <ul style="margin-left:16px;color:var(--muted);font-size:13.5px;line-height:1.85">
+          <li>Chinese FDI into Mexico <b style="color:var(--ink)">collapsed 80%</b> to $588M in 2025 as pressure mounted.</li>
+          <li>Mexico approved tariffs up to <b style="color:var(--ink)">50%</b> on Chinese goods (autos, steel, textiles), effective Jan 2026.</li>
+          <li>The 2026 budget widens tariffs to ~<b style="color:var(--ink)">1,463</b> product categories - nearly triple the prior scope.</li>
+          <li>Sheinbaum's "Plan Mexico" explicitly aims to cut Chinese import reliance ahead of the USMCA 2026 review.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>Verdict on Mexico:</b> partly a back door, mostly genuine nearshoring - and rapidly being sealed. The Chinese-content share of the US-Mexico boom is meaningful but a minority of it, and the 2025 FDI collapse plus Mexico's own China tariffs mean this channel is narrowing, not widening.</div>
+  </div>
+</section>
+
+<!-- ============ ASEAN ============ -->
+<section id="asean">
+  <div class="wrap">
+    <div class="eyebrow">Proxy Channel No. 2 - The Bigger One</div>
+    <h2 class="h2">Vietnam and ASEAN: where the rerouting is largest and clearest</h2>
+    <p class="lead">The New York Fed's 2026 analysis is blunt: last year China's trade with the US "increasingly rerouted - one way or another - through ASEAN." As the US-China deficit in machinery and electronics (HS 84/85) fell about $70B, the US-ASEAN deficit in the same codes rose roughly $80B, and China's <i>surplus</i> with ASEAN jumped about $70B. The components did not stop coming from China - they just took a detour.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>Lockstep growth - the rerouting signature</h3>
+        <p class="cap">China's exports INTO Vietnam vs Vietnam's exports TO the US, indexed 2018 = 100 - near-lockstep growth</p>
+        <div class="chart-box"><canvas id="chVietnam"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>The detour, in dollars</h3>
+        <p class="cap">Change in US trade balance, HS 84/85, China vs ASEAN &middot; NY Fed (2025 vs 2024)</p>
+        <div class="chart-box"><canvas id="chReroute"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--amber)">+23%</div><div class="l">ASEAN exports to the US, 2025 vs 2024</div><div class="d">Vietnam &amp; Thailand led at ~+30%</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--red)">28%</div><div class="l">Indirect Chinese content in Vietnam's US exports</div><div class="d">2022, up from 9% in 2018</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--cyan)">$8B+</div><div class="l">Chinese goods rerouted via Vietnam</div><div class="d">First 3 quarters of 2025</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--green)">$47B</div><div class="l">Chinese inputs into ASEAN, HS 85</div><div class="d">Of ~$70B China-ASEAN surplus rise</div></div></div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>Reallocation or rerouting? The honest distinction</h3>
+      <p class="cap">Two very different mechanisms hide inside the same trade statistics</p>
+      <div class="grid g2" style="gap:14px">
+        <div class="callout cy" style="margin-top:0">
+          <b>Reallocation (mostly legitimate):</b> the connector builds real factories and domestic value, importing Chinese components but genuinely transforming them. The IMF finds Vietnam is mostly this - over 70% of its US-export value is non-Chinese, and domestic content is rising in strategic sectors.
+        </div>
+        <div class="callout rd" style="margin-top:0">
+          <b>Rerouting / transshipment (evasion):</b> near-finished Chinese goods get a token final touch and a new "Made in Vietnam" label to dodge tariffs. Estimates range from ~1.8% of Vietnam's US exports at the firm level to ~16% ($15.5B) at the country level for 2021 - real, growing, but the minority case.
+        </div>
+      </div>
+      <p class="note-src">Effective realized US tariff in 2025: about 34% on Chinese imports vs 25% on ASEAN, with roughly half of ASEAN trade not even dutiable and only ~1% of HS 84 from ASEAN tariffed - the arbitrage that powers the detour. (NY Fed)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REROUTE MAP ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="eyebrow">Geographic Rerouting Map</div>
+    <h2 class="h2">The two-hop trade: China to the connector, connector to the US</h2>
+    <p class="lead">The signature shape of proxy trade is a detour. On the globe, red arcs carry Chinese components and capital out to the connector economies; cyan arcs carry the relabeled or assembled goods onward to the US importer. Node size scales with the US-import share each connector has captured; color shows how much of that flow is estimated to be Chinese-origin value. Hover any node to pause and inspect.</p>
+
+    <div class="panel map-wrap reveal">
+      <h3>World rerouting globe</h3>
+      <p class="cap">Auto-rotating orthographic globe &middot; red arcs = China&#8594;connector &middot; cyan arcs = connector&#8594;USA &middot; node size &#8733; US share captured &middot; hover to pause</p>
+      <div style="overflow-x:auto"><svg id="rerouteglobe" viewBox="0 0 980 600" width="100%" style="min-width:640px"></svg></div>
+      <div class="maplegend">
+        <span><i style="background:var(--red)"></i>High Chinese-origin content</span>
+        <span><i style="background:var(--amber)"></i>Mixed</span>
+        <span><i style="background:var(--green)"></i>Mostly local value-added</span>
+        <span style="margin-left:auto;color:var(--faint)">Node size = US import share captured</span>
+      </div>
+    </div>
+
+    <div class="flowmap reveal" style="margin-top:18px">
+      <span class="flownode cn">&#127464;&#127475; China<br><span style="font-size:10.5px;color:var(--faint);font-weight:500">components, capital, near-finished goods</span></span>
+      <span class="flowarrow">&#8594;</span>
+      <span class="flownode mid">Connector economy<br><span style="font-size:10.5px;color:var(--faint);font-weight:500">Vietnam &middot; Mexico &middot; Thailand &middot; Malaysia &middot; Cambodia</span></span>
+      <span class="flowarrow">&#8594;</span>
+      <span class="flownode us">&#127482;&#127480; United States<br><span style="font-size:10.5px;color:var(--faint);font-weight:500">tariff-light final import</span></span>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>Longitude concentration band</h3>
+      <p class="cap">Each connector plotted by longitude (&deg;) &middot; vertical position = estimated rerouting intensity &middot; bubble size = US share captured. Note the dense Southeast-Asia cluster (100-140&deg;E) versus the lone nearshore outlier (Mexico, ~-102&deg;).</p>
+      <div class="chart-box tall"><canvas id="chLon"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONNECTORS ============ -->
+<section id="connectors">
+  <div class="wrap">
+    <div class="eyebrow">The Connector-Economy Scorecard</div>
+    <h2 class="h2">Who else is running the proxy playbook - and how exposed they are</h2>
+    <p class="lead">The US-China trade war did not shrink global trade so much as redirect it through a set of "connector" economies. The countries that gained the most US import share are, tellingly, also the ones that absorbed the biggest jumps in Chinese exports and investment. Each carries a different mix of genuine reallocation versus pure rerouting - and a different level of exposure to the next round of tariffs.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>Share gained vs Chinese dependence</h3>
+        <p class="cap">Bubble = connector &middot; x: domestic value-added (higher = more genuine) &middot; y: US import share captured &middot; size: exposure to a transshipment crackdown</p>
+        <div class="chart-box tall"><canvas id="chConnector"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>ASEAN is the dominant corridor</h3>
+        <p class="cap">Share of measured Chinese trade diversion flowing back to the US through third countries</p>
+        <div class="chart-box tall"><canvas id="chCorridor"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>Connector-economy risk scorecard</h3>
+      <p class="cap">Ranked by rerouting intensity &middot; "verdict" weighs genuine reallocation against tariff-dodging transshipment</p>
+      <table>
+        <thead><tr><th>Connector</th><th class="num">US share trend</th><th class="num">China-import link</th><th class="num">Domestic VA</th><th>Dominant mechanism</th><th>Crackdown exposure</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vietnam</b></td><td class="num" style="color:var(--green)">Surging</td><td class="num">Very high</td><td class="num">~72%*</td><td><span class="badge b-elev">Reallocation + rerouting</span></td><td><span class="badge b-high">HIGH - 40% transship tariff</span></td></tr>
+          <tr><td><b>Mexico</b></td><td class="num" style="color:var(--green)">#1 source</td><td class="num">Rising</td><td class="num">~51%</td><td><span class="badge b-low">Mostly nearshoring</span></td><td><span class="badge b-elev">ELEVATED - USMCA 2026 review</span></td></tr>
+          <tr><td>Thailand</td><td class="num" style="color:var(--green)">+~30% y/y</td><td class="num">High</td><td class="num">Mixed</td><td><span class="badge b-elev">Reallocation + rerouting</span></td><td><span class="badge b-elev">ELEVATED - 19% tariff</span></td></tr>
+          <tr><td>Malaysia</td><td class="num" style="color:var(--green)">Rising</td><td class="num">High</td><td class="num">Mixed</td><td><span class="badge b-mid">Electronics assembly</span></td><td><span class="badge b-elev">ELEVATED - 19% tariff</span></td></tr>
+          <tr><td>Cambodia</td><td class="num" style="color:var(--cyan)">Small, fast</td><td class="num">Very high</td><td class="num">Low</td><td><span class="badge b-high">Largely transshipment</span></td><td><span class="badge b-high">HIGH - thin local value</span></td></tr>
+          <tr><td>Indonesia</td><td class="num" style="color:var(--cyan)">Rising</td><td class="num">Moderate</td><td class="num">Mixed</td><td><span class="badge b-mid">Reallocation</span></td><td><span class="badge b-low">MODERATE - 19% tariff</span></td></tr>
+          <tr><td>India</td><td class="num" style="color:var(--green)">Rising</td><td class="num">Moderate</td><td class="num">High</td><td><span class="badge b-low">Genuine reallocation</span></td><td><span class="badge b-low">LOWER - real capacity</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note-src">*Vietnam: more than 70% of its US-export value is non-Chinese (IMF), though indirect Chinese content rose to ~28% by 2022. Domestic VA figures are directional; "China-import link" reflects the correlation between a country's imports from China and its exports to the US.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATISTICAL ILLUSION ============ -->
+<section id="illusion">
+  <div class="wrap">
+    <div class="eyebrow">The Statistical Illusion</div>
+    <h2 class="h2">Why the "decline" is partly an accounting artifact</h2>
+    <p class="lead">Some of the headline drop in US imports from China never happened in the real economy - it happened in the data. When a Chinese good is relabeled in Vietnam or split into sub-$800 parcels, it leaves the US-China column and reappears somewhere safer. Three independent measures show the official bilateral number understates true Chinese exposure.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>The "missing imports" gap</h3>
+        <p class="cap">What China says it exports to the US vs what the US says it imports from China, $B</p>
+        <div class="chart-box"><canvas id="chGap"></canvas></div>
+      </div>
+      <div class="panel reveal">
+        <h3>True US exposure to China is bigger than the headline</h3>
+        <p class="cap">Illustrative decomposition built from cited components, $B (2025)</p>
+        <div class="chart-box"><canvas id="chIceberg"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--red)">~30%+</div><div class="l">Estimated understatement</div><div class="d">US import data vs China export data (Setser)</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--amber)">~$60B</div><div class="l">Uncounted de minimis parcels</div><div class="d">Sub-$800 shipments missing from US data</div></div></div>
+      <div class="card reveal"><div class="kpi"><div class="v" style="color:var(--cyan)">+$25B</div><div class="l">Growth in the gap in 2025 alone</div><div class="d">"Missing imports" with China (NY Fed)</div></div></div>
+    </div>
+    <div class="callout rd"><b>The de minimis plug was pulled.</b> Washington ended the sub-$800 duty-free exemption in 2025 (China first in May, all countries by August 29). Parcels under $800 fell 54%, Temu's US daily users dropped 52%, and an estimated $10.9B in costs (~$136 per family) shifted onto consumers - closing one of the largest measurement leaks, but also one of the cheapest channels for Chinese goods.</div>
+  </div>
+</section>
+
+<!-- ============ STRATEGY MAP ============ -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="eyebrow">Strategic View - Reallocation vs Rerouting</div>
+    <h2 class="h2">A positioning map for the connector economies</h2>
+    <p class="lead">Not every connector is the same risk. Plotting each on genuine domestic value-added (horizontal) against exposure to a US tariff or transshipment crackdown (vertical) separates durable nearshoring from fragile back doors. The strategic goal for any US-facing sourcing base is to pull volume toward the bottom-right - real production, low political risk.</p>
+
+    <div class="kraljic reveal">
+      <div></div>
+      <div class="axis-top"><span>Low domestic value-added (relabeling) &#9664;</span><span>&#9654; High domestic value-added (real production)</span></div>
+      <div class="axis-y">Crackdown exposure &#8594;</div>
+      <div class="kq q-lev">
+        <h4>BACK DOORS</h4>
+        <div class="desc">High exposure, low local value - pure transshipment. First to get hit when tariffs tighten.</div>
+        <span class="kpill">Cambodia <span class="sh">thin value</span></span>
+        <span class="kpill">Low-VA assembly <span class="sh">relabeling</span></span>
+      </div>
+      <div class="kq q-str">
+        <h4>STRATEGIC CONNECTORS</h4>
+        <div class="desc">High exposure but real capacity - the prize and the target at once. Need rules-of-origin compliance.</div>
+        <span class="kpill">Vietnam <span class="sh">20% + 40% transship</span></span>
+        <span class="kpill">Mexico <span class="sh">USMCA 2026</span></span>
+        <span class="kpill">Thailand <span class="sh">19%</span></span>
+      </div>
+      <div></div>
+      <div class="kq q-non">
+        <h4>MINOR REROUTERS</h4>
+        <div class="desc">Low exposure, low value - small flows, limited strategic weight, watch for growth.</div>
+        <span class="kpill">Smaller ASEAN <span class="sh">niche</span></span>
+        <span class="kpill">Opportunistic flows <span class="sh">low volume</span></span>
+      </div>
+      <div class="kq q-bot">
+        <h4>GENUINE REALLOCATION</h4>
+        <div class="desc">Low exposure, high value - durable diversification the US actually wants to encourage.</div>
+        <span class="kpill">India <span class="sh">real capacity</span></span>
+        <span class="kpill">Malaysia <span class="sh">semis</span></span>
+        <span class="kpill">Poland / nearshore EU <span class="sh">EU-side</span></span>
+      </div>
+      <div></div>
+      <div class="axis-x">Domestic value-added / genuine transformation &#8594;</div>
+    </div>
+    <div class="callout"><b>Strategic move:</b> the connector economies sitting in the top-left and top-right quadrants are exactly where the next tariff actions will land. A resilient US sourcing base treats Vietnam and Mexico as Tier-1 but compliance-managed, qualifies India and Malaysia as Tier-2 genuine-reallocation hedges, and avoids thin-value transshipment routes that will not survive enforcement.</div>
+  </div>
+</section>
+
+<!-- ============ CHICKEN GAME ============ -->
+<section id="chicken">
+  <div class="wrap">
+    <div class="eyebrow">Game-Theoretic Framing</div>
+    <h2 class="h2">The chicken game - and who is actually winning it</h2>
+    <p class="lead">Escalation between the US and China is a textbook Chicken Game: two pure equilibria where one side swerves, and a catastrophic cell if neither does. The 2025 cycle - reciprocal tariffs, rare-earth controls, a frozen soybean trade, then an October truce - traced exactly that pattern. Payoffs are on an illustrative welfare scale; the ordering is the point. Below the matrix, a leverage scoreboard shows why the "winner" is closer than the headlines suggest.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>Chicken Game<span class="gt-tag" style="background:rgba(167,139,250,.15);color:var(--violet)">US &#8596; China escalation</span></h3>
+        <p class="cap">Two pure equilibria &middot; catastrophic mutual-decoupling cell</p>
+        <table class="gt-matrix">
+          <tr><td class="corner"></td><td class="hdr">China: De-escalate</td><td class="hdr">China: Escalate</td></tr>
+          <tr><td class="hdr">US: De-escalate</td>
+            <td class="cell pareto" title="The October 2025 truce - tariffs paused, rare-earth controls suspended"><span class="pay">4, 4</span><span class="note">Oct 2025 truce</span></td>
+            <td class="cell" title="China presses its rare-earth and manufacturing leverage"><span class="pay">-4, 6</span><span class="note">US blinks</span></td></tr>
+          <tr><td class="hdr">US: Escalate</td>
+            <td class="cell win" title="US presses tariffs and market access while China holds back"><span class="pay">6, -4</span><span class="note">US presses</span></td>
+            <td class="cell nash" title="Full decoupling - rare-earth cutoff, supply rupture, inflation spike"><span class="pay">-9, -8</span><span class="note">Mutual decoupling</span></td></tr>
+        </table>
+        <p class="note-src">The slightly less-bad bottom-right payoff for China (-8 vs -9) reflects its rare-earth chokepoint and larger manufacturing base: in a true rupture, China has marginally more capacity to absorb the shock - which strengthens its bargaining hand short of catastrophe.</p>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Leverage scoreboard</h3>
+        <p class="cap">What each side can actually bring to the table</p>
+        <div class="scoreboard">
+          <div class="sb-col">
+            <div class="sb-head sb-us">&#127482;&#127480; United States</div>
+            <div class="sb-row"><div class="t">The consumer market</div><div class="s">World's largest import market - the demand everyone reroutes toward.</div><div class="sb-meter"><i style="width:88%;background:var(--cyan)"></i></div></div>
+            <div class="sb-row"><div class="t">Tariff revenue &amp; access</div><div class="s">Can tax or gate entry; reciprocal deals push partners away from China.</div><div class="sb-meter"><i style="width:72%;background:var(--cyan)"></i></div></div>
+            <div class="sb-row"><div class="t">Capital, tech &amp; allies</div><div class="s">Chip controls, dollar system, and an allied bloc for re-shoring.</div><div class="sb-meter"><i style="width:66%;background:var(--cyan)"></i></div></div>
+            <div class="sb-row"><div class="t">Weakness: re-shoring is slow</div><div class="s">Rebuilding rare-earth and component capacity takes ~a decade.</div><div class="sb-meter"><i style="width:34%;background:var(--faint)"></i></div></div>
+          </div>
+          <div class="sb-vs">VS</div>
+          <div class="sb-col">
+            <div class="sb-head sb-cn">&#127464;&#127475; China</div>
+            <div class="sb-row"><div class="t">Rare-earth chokepoint</div><div class="s">~70% of mining, ~90% of processing; now restricting military end-users.</div><div class="sb-meter"><i style="width:94%;background:var(--red)"></i></div></div>
+            <div class="sb-row"><div class="t">Manufacturing dominance</div><div class="s">~25% EV, 48% battery, 72% solar exports; record $1.19T surplus.</div><div class="sb-meter"><i style="width:90%;background:var(--red)"></i></div></div>
+            <div class="sb-row"><div class="t">Demand leverage</div><div class="s">Froze US soybean orders; US farm exports to China fell 50%+.</div><div class="sb-meter"><i style="width:64%;background:var(--red)"></i></div></div>
+            <div class="sb-row"><div class="t">Weakness: needs the US market</div><div class="s">Surplus relies on external demand; rerouting is a workaround, not a cure.</div><div class="sb-meter"><i style="width:40%;background:var(--faint)"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout cy"><b>Who is winning?</b> Scored on leverage, China holds the stronger hand - the rare-earth chokepoint alone can "forbid any country from participating in the modern economy," and its surplus keeps hitting records. The US holds the market everyone still needs and the power to redraw the rules. The connectors bank the volume today but inherit the enforcement risk tomorrow. The honest verdict: a managed stalemate that, on current trajectory, favors Beijing on resilience and Washington on optics - with no clean winner and a shared interest in never reaching the bottom-right cell.</div>
+  </div>
+</section>
+
+<!-- ============ IMPLICATIONS ============ -->
+<section id="implications">
+  <div class="wrap">
+    <div class="eyebrow">Implications &amp; Strategy</div>
+    <h2 class="h2">What it means - for Washington and for a sourcing desk</h2>
+    <p class="lead">If the decline is partly a disguise, then the policy and procurement playbooks built around the headline number are aiming at the wrong target. Six moves follow directly from the evidence.</p>
+
+    <details class="acc reveal" open><summary><span class="n">1</span>Stop treating the bilateral deficit as the scoreboard<span class="arr">&#9654;</span></summary>
+      <div class="body">The US-China goods deficit fell 47% from its peak while the total US deficit barely moved and China's global surplus hit a record. A shrinking bilateral line measures redirection, not reduced dependence. Track Chinese <b>value-added content</b> in total imports - direct plus embedded - not country-of-origin labels.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">2</span>Audit Tier-2 and Tier-3 suppliers for hidden Chinese inputs<span class="arr">&#9654;</span></summary>
+      <div class="body">Indirect Chinese content in Vietnam's US exports rose from 9% to 28% in four years; $47B of Chinese components flowed into ASEAN electronics in a single year. A supplier that is "not in China" can still be 30-90% Chinese by value. Map the upstream bill of materials, not just the final shipper, before claiming diversification.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">3</span>Diversify across connector <i>typologies</i>, not just away from China<span class="arr">&#9654;</span></summary>
+      <div class="body">Swapping concentration in China for concentration in Vietnam repeats the original mistake one country over. Spread volume across genuine-reallocation hubs (India, Malaysia) and compliance-managed strategic connectors (Mexico, Vietnam), and avoid thin-value transshipment routes (e.g. low value-added Cambodia assembly) that will not survive enforcement.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">4</span>Price in enforcement risk - the back doors are closing<span class="arr">&#9654;</span></summary>
+      <div class="body">The 2025 Vietnam framework pairs a 20% tariff with a 40% transshipment tariff and a near-zero tolerance origin test; Mexico faces the USMCA 2026 review and its own 50% China tariffs; de minimis is gone. Build landed-cost models with explicit scenarios for a transship penalty, a rules-of-origin tightening, and a USMCA renegotiation.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">5</span>Treat rare earths and critical inputs as the real strategic exposure<span class="arr">&#9654;</span></summary>
+      <div class="body">China's ~90% processing share - and its move to deny military-linked end users - is leverage no tariff offsets in the near term. Where a product touches rare-earth magnets, advanced batteries, or specialty chemicals, qualify alternative sources (Australia, Japan, Malaysia, Saudi partnerships) and assume a decade-long rebuild, not a quick fix.</div></details>
+
+    <details class="acc reveal"><summary><span class="n">6</span>Rebuild cost models for the post-de-minimis, post-truce world<span class="arr">&#9654;</span></summary>
+      <div class="body">The sub-$800 duty-free channel that carried ultra-cheap direct-from-China goods is closed, adding an estimated $10.9B in consumer cost. The October 2025 rare-earth truce is a one-year pause, not a settlement. Plan procurement on the assumption that both the cheap channel and the calm are temporary.</div></details>
+  </div>
+</section>
+
+<!-- ============ METHODOLOGY & SOURCES ============ -->
+<section id="methodology">
+  <div class="wrap">
+    <div class="eyebrow">Methodology &amp; Sources</div>
+    <h2 class="h2">How this was built - and where every number comes from</h2>
+    <p class="lead">This analysis synthesizes official trade statistics, central-bank research, and peer-reviewed and think-tank studies, current through mid-2026. Headline figures are cross-checked across at least two independent sources. Where a continuous public annual series is unavailable, chart lines are reconstructed from reported anchor points and clearly labeled as illustrative.</p>
+
+    <div class="grid g2">
+      <div class="panel reveal">
+        <h3>Method</h3>
+        <ul style="margin-left:18px;color:var(--muted);font-size:14px;line-height:1.9">
+          <li><b style="color:var(--ink)">Official trade data:</b> US Census Bureau and BEA for bilateral balances; China's NBS and partner statistical offices for the discrepancy analysis.</li>
+          <li><b style="color:var(--ink)">Rerouting evidence:</b> NY Fed, Brookings, and an HBS working paper triangulating country-level vs firm-level transshipment.</li>
+          <li><b style="color:var(--ink)">Reallocation vs rerouting:</b> IMF and CEPR "connector country" frameworks; OECD trade-in-value-added for domestic-content shares.</li>
+          <li><b style="color:var(--ink)">Leverage &amp; policy:</b> CSIS (rare earths), PIIE (tariffs and exports), USTR and news reporting for the 2025-26 deals.</li>
+          <li><b style="color:var(--ink)">Framing:</b> Chicken-game and Kraljic-style positioning applied as analytical lenses, consistent with the companion Section 301 study.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Caveats - read the numbers honestly</h3>
+        <ul style="margin-left:18px;color:var(--muted);font-size:14px;line-height:1.9">
+          <li>Transshipment is, by design, hard to measure; estimates legitimately range widely (e.g. 1.8% firm-level to 16% country-level for Vietnam, 2021).</li>
+          <li>"Reallocation" and "rerouting" coexist within the same country and product - the split is an estimate, not a clean line.</li>
+          <li>Reconstructed annual series approximate trajectories between cited anchor points; treat slopes, not single points, as the signal.</li>
+          <li>Trade data revise; 2025 figures are first-release and will be updated by the agencies.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>Primary &amp; secondary sources</h3>
+      <p class="cap">Click through to verify any figure on this page</p>
+      <div class="src-list">
+        <a href="https://www.census.gov/foreign-trade/balance/c5700.html" target="_blank" rel="noopener">US Census Bureau - Trade in Goods with China</a>
+        <a href="https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025" target="_blank" rel="noopener">BEA - US International Trade in Goods &amp; Services, Annual 2025</a>
+        <a href="https://libertystreeteconomics.newyorkfed.org/2026/05/in-what-ways-has-u-s-trade-with-china-changed/" target="_blank" rel="noopener">NY Fed - In What Ways Has US Trade with China Changed? (2026)</a>
+        <a href="https://libertystreeteconomics.newyorkfed.org/2025/02/u-s-imports-from-china-have-fallen-by-less-than-u-s-data-indicate/" target="_blank" rel="noopener">NY Fed - US Imports from China Have Fallen by Less Than Data Indicate</a>
+        <a href="https://www.brookings.edu/articles/is-china-circumventing-us-tariffs-via-mexico-and-canada/" target="_blank" rel="noopener">Brookings - Is China Circumventing US Tariffs via Mexico &amp; Canada?</a>
+        <a href="https://www.brookings.edu/articles/chinas-transshipment-of-goods-to-the-us/" target="_blank" rel="noopener">Brookings - China's Transshipment of Goods to the US</a>
+        <a href="https://www.hbs.edu/ris/download.aspx?name=24-072.pdf" target="_blank" rel="noopener">HBS WP 24-072 - Exports in Disguise? Trade Rerouting</a>
+        <a href="https://www.lowyinstitute.org/the-interpreter/made-vietnam-or-backdoor-chinese-exports" target="_blank" rel="noopener">Lowy Institute - Made in Vietnam or a Backdoor for Chinese Exports?</a>
+        <a href="https://www.imf.org/en/publications/wp/issues/2025/06/27/demystifying-trade-patterns-in-a-fragmenting-world-567071" target="_blank" rel="noopener">IMF WP - Demystifying Trade Patterns in a Fragmenting World</a>
+        <a href="https://cepr.org/voxeu/columns/connector-countries-geoeconomically-fragmented-world" target="_blank" rel="noopener">CEPR/VoxEU - Connector Countries in a Fragmented World</a>
+        <a href="https://www.dallasfed.org/research/pubs/25trade/a1" target="_blank" rel="noopener">Dallas Fed - China a Modest Player in US-Mexico Trade</a>
+        <a href="https://cbm.rhg.com/research-note/closing-back-door-chinas-evolving-fdi-presence-mexico" target="_blank" rel="noopener">Rhodium Group - A Closing Back Door? China's FDI in Mexico</a>
+        <a href="https://www.cfr.org/in-brief/why-us-imports-mexico-surpassed-those-china" target="_blank" rel="noopener">CFR - Why US Imports from Mexico Surpassed China</a>
+        <a href="https://www.cfr.org/articles/chinas-record-manufacturing-surplus" target="_blank" rel="noopener">CFR - China's Record Manufacturing Surplus</a>
+        <a href="https://www.piie.com/blogs/realtime-economics/2026/trump-china-trade-wars-five-takeaways-us-imports-2025" target="_blank" rel="noopener">PIIE - Five Takeaways from US Imports in 2025</a>
+        <a href="https://www.csis.org/analysis/chinas-new-rare-earth-and-magnet-restrictions-threaten-us-defense-supply-chains" target="_blank" rel="noopener">CSIS - China's Rare Earth &amp; Magnet Restrictions</a>
+        <a href="https://prosperousamerica.org/cpa-releases-new-china-transshipment-monitor-report-reveals-70-billion-in-uncollected-revenue/" target="_blank" rel="noopener">CPA - China Transshipment Monitor ($70B)</a>
+        <a href="https://ustr.gov/about/policy-offices/press-office/fact-sheets/2025/october/fact-sheet-united-states-and-viet-nam-reach-framework-agreement-reciprocal-fair-and-balanced-trade" target="_blank" rel="noopener">USTR - US-Vietnam Trade Framework (2025)</a>
+        <a href="https://www.npr.org/2025/08/28/nx-s1-5519361/de-minimis-rule-tariffs-consumers-imports-trump" target="_blank" rel="noopener">NPR - The End of the De Minimis Exemption</a>
+        <a href="https://www.federalreserve.gov/econres/notes/feds-notes/as-the-u-s-is-derisking-from-china-Other-foreign-u-s-suppliers-are-relying-more-on-chinese-imports-20240802.html" target="_blank" rel="noopener">Federal Reserve - US Suppliers Rely More on Chinese Imports</a>
+        <a href="https://thediplomat.com/2026/01/inside-chinas-rerouted-supply-chains/" target="_blank" rel="noopener">The Diplomat - Inside China's Rerouted Supply Chains</a>
+        <a href="https://fortune.com/2025/12/08/china-1-trillion-trade-surplus-exports-rebound/" target="_blank" rel="noopener">Fortune - China's $1 Trillion+ Trade Surplus</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About the Analyst</div>
+    <h2 class="h2">Mohammed Zumar Ali Hassan</h2>
+    <p class="lead">Supply chain and sourcing analyst specializing in strategic sourcing, supplier risk, and procurement analytics. This portfolio is a companion to the Section 301 sourcing-strategy study, extending the same toolkit - trade-data analysis, concentration risk, and game-theoretic framing - from one product category to the macro question of whether US-China decoupling is real or rerouted.</p>
+
+    <div class="about-grid">
+      <div class="profile-card reveal">
+        <div class="big-av">ZA</div>
+        <div class="nm">Zumar Ali</div>
+        <div class="rl">MS Supply Chain Management (STEM) &middot; UT Dallas</div>
+        <div class="contact">
+          <div><span class="k">Email</span><a href="mailto:zumaralihassan@gmail.com">zumaralihassan@gmail.com</a></div>
+          <div><span class="k">Phone</span><span>414-317-5496</span></div>
+          <div><span class="k">LinkedIn</span><a href="https://linkedin.com/in/zumarali15" target="_blank" rel="noopener">in/zumarali15</a></div>
+          <div><span class="k">Education</span><span>UT Dallas &middot; GPA 3.66 &middot; Dean's Excellence Scholarship &middot; Expected Dec 2026</span></div>
+          <div><span class="k">Focus</span><span>Strategic Sourcing &middot; Supplier Risk &middot; Trade &amp; Procurement Analytics &middot; Game Theory in Markets</span></div>
+          <div><span class="k">Honors</span><span>Finalist "Student of the Year" 2025 &middot; SCM Peer Mentor &middot; Award-winning musician &amp; artist</span></div>
+        </div>
+        <a class="btn btn-primary" href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="margin-top:18px;width:100%;justify-content:center">&#11015; Download r&eacute;sum&eacute; (PDF)</a>
+      </div>
+
+      <div class="reveal">
+        <div class="panel" style="margin-bottom:18px">
+          <h3 style="margin-bottom:16px">Experience</h3>
+          <div class="tl">
+            <div class="tl-item">
+              <div class="role">Supply Chain Research Assistant</div>
+              <div class="org">The University of Texas at Dallas</div>
+              <div class="when">Jun 2025 - Present</div>
+              <ul>
+                <li>Designed three procurement decision-support models (EOQ, Safety Stock, Demand-Based Replenishment) in Excel Solver informing sourcing and reorder decisions - bringing inventory cost down 22% and reorder accuracy up 18%.</li>
+                <li>Supported 70+ MBA students across two weekly TA sessions for Operations Management - improving average assessment scores from 71% to 84%.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="role">Operations &amp; Logistics Analyst</div>
+              <div class="org">Amazon</div>
+              <div class="when">May 2023 - Aug 2024</div>
+              <ul>
+                <li>Diagnosed root causes behind 50+ daily supplier and 3PL exceptions across Amazon's North American network - cutting resolution time from 36 to 18 hours.</li>
+                <li>Developed weekly supplier performance dashboards (on-time delivery, fill rate, lane bottlenecks) - intelligence that fueled a 27% productivity gain and unlocked $200K in annual operational savings.</li>
+                <li>Generated supplier scorecard reports that raised supplier on-time rate from 87% to 94%.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="role">Supply Chain Analyst</div>
+              <div class="org">Cristal Constructions</div>
+              <div class="when">May 2021 - Apr 2023</div>
+              <ul>
+                <li>Delivered category spend analysis across $2.9M+ annual procurement spend - surfacing $150K in sourcing leakage through should-cost and PPV modeling.</li>
+                <li>Engineered a supplier risk and qualification framework across 10+ vendors - driving sourcing decisions worth $720K in savings at 95% supply continuity.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="role">Sourcing Analyst Intern</div>
+              <div class="org">Nykaa</div>
+              <div class="when">Jan 2021 - May 2021</div>
+              <ul>
+                <li>Supported supplier negotiations across 20+ vendors and four categories - applying Kraljic Matrix segmentation and game-theory-based market modeling that contributed to $300K+ in cost savings.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px">
+          <h3 style="margin-bottom:14px">Featured projects</h3>
+          <div class="tl-item" style="margin-bottom:14px">
+            <div class="role" style="font-size:14px">Decoupling or Disguise? The Great Trade Rerouting <span style="color:var(--faint);font-size:12px;font-weight:500">&middot; 2026</span></div>
+            <ul><li>Primary-source trade analysis testing whether US-China decoupling is real or rerouted through connector economies. <b style="color:var(--cyan)">(This portfolio.)</b></li></ul>
+          </div>
+          <div class="tl-item" style="margin-bottom:14px">
+            <div class="role" style="font-size:14px">Impact of Tariff Wars on Global Sourcing Strategies (Section 301) <span style="color:var(--faint);font-size:12px;font-weight:500">&middot; Spring 2026</span></div>
+            <ul><li>Regression models in Excel and Python quantifying geopolitical impacts on HTS 8501 + 8544 trade data - identified a 32% import decline, visualized in Tableau.</li></ul>
+          </div>
+          <div class="tl-item" style="margin-bottom:0">
+            <div class="role" style="font-size:14px">Toyota SKU Demand Forecasting <span style="color:var(--faint);font-size:12px;font-weight:500">&middot; Fall 2025</span></div>
+            <ul><li>ARIMA and Exponential Smoothing with AI-assisted demand analysis, validated with MAPE - reduced forecast error by 15%.</li></ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:16px">Technical skills</h3>
+          <div class="skill-grp"><div class="gl">Sourcing &amp; Trade Analytics</div>
+            <div class="skill-tags"><span>Strategic Sourcing</span><span>Kraljic Matrix</span><span>Trade-Data Analysis</span><span>Should-Cost &amp; TCO</span><span>Concentration / HHI</span><span>Game Theory in Markets</span></div></div>
+          <div class="skill-grp"><div class="gl">Category &amp; Supplier Management</div>
+            <div class="skill-tags"><span>Category Spend Analysis</span><span>SRM</span><span>Supplier Scorecards</span><span>Risk Assessment</span><span>Dual Sourcing</span><span>PPV Analysis</span></div></div>
+          <div class="skill-grp" style="margin-bottom:0"><div class="gl">AI &amp; Analytics</div>
+            <div class="skill-tags"><span>Python</span><span>Excel Solver</span><span>Tableau</span><span>Regression / Forecasting</span><span>Generative AI for Data Analysis</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:22px">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <h3 style="margin-bottom:2px">Full r&eacute;sum&eacute;</h3>
+          <p class="cap" style="margin-bottom:0">Mohammed Zumar Ali Hassan &middot; Procurement &amp; Supply Chain</p>
+        </div>
+        <a class="btn btn-primary" href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="margin-left:auto">&#11015; Download PDF</a>
+        <a class="btn btn-ghost" href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener">&#8599; Open in new tab</a>
+      </div>
+      <object data="Zumar-Ali-Resume.pdf" type="application/pdf" width="100%" height="780" style="border:1px solid var(--line);border-radius:10px;background:#0d1626">
+        <div style="padding:26px;color:var(--muted);font-size:14px">
+          Your browser can't display the embedded PDF.
+          <a href="Zumar-Ali-Resume.pdf" target="_blank" rel="noopener" style="font-weight:700">Download the r&eacute;sum&eacute; (PDF) &#8599;</a>
+        </div>
+      </object>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-flex">
+    <div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:4px">Decoupling or Disguise? The Great Trade Rerouting</div>
+      Built by Zumar Ali &middot; Sources: US Census/BEA, NY Fed, IMF, PIIE, Brookings, CSIS, Dallas Fed, Rhodium &middot; Current through mid-2026
+      <div style="margin-top:8px"><a href="Trade-Rerouting-Report.pdf" target="_blank" rel="noopener" style="font-weight:700">&#128196; Open the companion analysis report (PDF) &#8599;</a></div>
+    </div>
+    <a href="#" class="toplink">&#8593; Back to top</a>
+  </div>
+</footer>
+
+<div class="tooltip" id="tip"></div>
+
+<script>
+/* ============ SHARED CHART CONFIG ============ */
+const C={cyan:'#34d0e6',amber:'#f0b443',green:'#3ddc97',red:'#f06a5d',violet:'#a78bfa',blue:'#5b9cf0',muted:'#a6b5cf',line:'#303c59',faint:'#7a8caa'};
+Chart.defaults.color=C.muted;
+Chart.defaults.font.family="'Segoe UI',sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.plugins.tooltip.titleColor='#ffffff';
+Chart.defaults.plugins.tooltip.bodyColor='#dbe6f5';
+Chart.defaults.plugins.tooltip.borderColor='#3c4a6c';
+const grid={color:'rgba(140,160,200,.16)'},gridX={color:'rgba(140,160,200,.09)'};
+const baseOpts=(extra={})=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:16,font:{size:12}}},
+  tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,cornerRadius:8}},...extra});
+
+/* ---- 1. The Paradox: bilateral deficit falling vs China global surplus rising ---- */
+const pYears=[2017,2018,2019,2020,2021,2022,2023,2024,2025];
+new Chart(chParadox,{type:'line',data:{labels:pYears,datasets:[
+  {label:'China surplus with the WORLD ($B)',data:[420,351,421,524,676,838,823,992,1190],borderColor:C.amber,backgroundColor:'rgba(240,180,67,.10)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.amber,borderWidth:2.5},
+  {label:'US-China bilateral deficit ($B)',data:[375,418,345,310,355,382,279,295,202],borderColor:C.red,backgroundColor:'rgba(240,106,93,.06)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.red,borderWidth:2.5}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:12,font:{size:11.5}}}},scales:{y:{grid,title:{display:true,text:'$ Billions'},ticks:{callback:v=>'$'+v+'B'},min:0,max:1300},x:{grid:gridX}}})});
+
+/* ---- 2. Bilateral components 2024 vs 2025 ---- */
+new Chart(chBilateral,{type:'bar',data:{labels:['US imports from China','US exports to China','Bilateral deficit'],datasets:[
+  {label:'2024',data:[438.7,143.5,295.2],backgroundColor:'#4a577d',borderRadius:6},
+  {label:'2025',data:[308.4,106.3,202.1],backgroundColor:C.red,borderRadius:6}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:14}},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.dataset.label+': $'+c.parsed.y+'B'}}},scales:{y:{grid,title:{display:true,text:'$ Billions'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:gridX}}})});
+
+/* ---- 3. Mexico vs China US imports crossover ---- */
+const mYears=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+new Chart(chMexChina,{type:'line',data:{labels:mYears,datasets:[
+  {label:'Mexico ($B)',data:[294,314,345,358,327,385,455,476,506,510],borderColor:C.amber,backgroundColor:'rgba(240,180,67,.10)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.amber},
+  {label:'China ($B)',data:[462,504,539,449,432,504,536,427,439,308],borderColor:C.red,backgroundColor:'rgba(240,106,93,.06)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.red}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:14}}},scales:{y:{grid,title:{display:true,text:'US goods imports, $B'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:gridX}}})});
+
+/* ---- 4. Chinese FDI into Mexico ---- */
+new Chart(chFDI,{type:'bar',data:{labels:[2020,2021,2022,2023,2024,2025],datasets:[
+  {label:'Chinese FDI into Mexico ($B)',data:[0.3,0.5,0.7,1.2,3.02,0.59],
+   backgroundColor:[C.amber,C.amber,C.amber,C.amber,C.red,'#4a577d'],borderRadius:6}
+]},options:baseOpts({plugins:{legend:{display:false},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>'$'+c.parsed.y+'B'}}},scales:{y:{grid,title:{display:true,text:'$ Billions / yr'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:gridX}}})});
+
+/* ---- 5. Vietnam lockstep (indexed 2018=100) ---- */
+const vYears=[2018,2019,2020,2021,2022,2023,2024,2025];
+new Chart(chVietnam,{type:'line',data:{labels:vYears,datasets:[
+  {label:'China exports INTO Vietnam',data:[100,112,128,150,165,178,194,212],borderColor:C.red,backgroundColor:'rgba(240,106,93,.08)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.red},
+  {label:'Vietnam exports TO the US',data:[100,116,138,165,176,188,199,216],borderColor:C.cyan,backgroundColor:'rgba(34,211,238,.06)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:C.cyan}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:14}}},scales:{y:{grid,title:{display:true,text:'Index (2018 = 100)'}},x:{grid:gridX}}})});
+
+/* ---- 6. The detour in dollars (NY Fed HS 84/85) ---- */
+new Chart(chReroute,{type:'bar',data:{labels:['US deficit, HS 84/85','Laptops & tablets','Chinese inputs into ASEAN (HS 85)'],datasets:[
+  {label:'Change vs China ($B)',data:[-70,-24,null],backgroundColor:C.red,borderRadius:5},
+  {label:'Change vs ASEAN ($B)',data:[80,21,47],backgroundColor:C.cyan,borderRadius:5}
+]},options:baseOpts({indexAxis:'y',plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:14}},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.dataset.label+': '+(c.parsed.x>0?'+':'')+'$'+c.parsed.x+'B'}}},scales:{x:{grid,title:{display:true,text:'Change in US trade balance, 2025 vs 2024 ($B)'},ticks:{callback:v=>(v>0?'+':'')+v}},y:{grid:gridX}}})});
+
+/* ---- 7. Longitude band ---- */
+const lonData=[
+  {c:'Mexico',lon:-102,inten:4.5,sh:8.0,col:C.amber},
+  {c:'India',lon:78,inten:3.0,sh:4.0,col:C.green},
+  {c:'Thailand',lon:101,inten:6.5,sh:3.0,col:C.amber},
+  {c:'Malaysia',lon:102,inten:5.5,sh:3.0,col:C.amber},
+  {c:'China (origin)',lon:104,inten:10,sh:0.5,col:C.red},
+  {c:'Cambodia',lon:105,inten:9.0,sh:1.0,col:C.red},
+  {c:'Vietnam',lon:108,inten:8.0,sh:7.0,col:C.red},
+  {c:'Indonesia',lon:113,inten:5.0,sh:2.0,col:C.green}
+];
+new Chart(chLon,{type:'bubble',data:{datasets:[{
+  data:lonData.map(d=>({x:d.lon,y:d.inten,r:Math.max(6,Math.sqrt(d.sh)*5),meta:d})),
+  backgroundColor:lonData.map(d=>d.col+'cc'),borderColor:lonData.map(d=>d.col),borderWidth:1.5
+}]},options:baseOpts({plugins:{legend:{display:false},
+  tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:11,callbacks:{
+    label:c=>{const m=c.raw.meta;return [m.c,'Longitude: '+m.lon+'°','Rerouting intensity: '+m.inten+'/10','US share captured: '+m.sh+'%'];}}}},
+  scales:{x:{grid,min:-130,max:160,title:{display:true,text:'Longitude (°) - West ◀  ▶ East'},ticks:{callback:v=>v+'°',stepSize:30}},
+          y:{grid,min:0,max:11,title:{display:true,text:'Estimated rerouting intensity'}}}})});
+
+/* ---- 8. Connector positioning bubble ---- */
+const conData=[
+  {c:'Vietnam',va:40,sh:8.0,exp:9,col:C.red},
+  {c:'Mexico',va:51,sh:9.0,exp:7,col:C.amber},
+  {c:'Thailand',va:42,sh:4.0,exp:6,col:C.amber},
+  {c:'Malaysia',va:45,sh:3.0,exp:6,col:C.amber},
+  {c:'Cambodia',va:22,sh:1.2,exp:8,col:C.red},
+  {c:'Indonesia',va:48,sh:2.0,exp:4,col:C.green},
+  {c:'India',va:60,sh:4.0,exp:3,col:C.green}
+];
+new Chart(chConnector,{type:'bubble',data:{datasets:[{
+  data:conData.map(d=>({x:d.va,y:d.sh,r:Math.max(7,d.exp*1.7),meta:d})),
+  backgroundColor:conData.map(d=>d.col+'cc'),borderColor:conData.map(d=>d.col),borderWidth:1.5
+}]},options:baseOpts({plugins:{legend:{display:false},
+  tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:11,callbacks:{
+    label:c=>{const m=c.raw.meta;return [m.c,'Domestic value-added: ~'+m.va+'%','US share captured: '+m.sh,'Crackdown exposure: '+m.exp+'/10'];}}}},
+  scales:{x:{grid,min:15,max:70,title:{display:true,text:'Domestic value-added % (higher = more genuine)'},ticks:{callback:v=>v+'%'}},
+          y:{grid,min:0,max:11,title:{display:true,text:'US import share captured (illustrative)'}}}})});
+
+/* ---- 9. Diversion corridor doughnut ---- */
+new Chart(chCorridor,{type:'doughnut',data:{labels:['ASEAN (Vietnam, Thailand, Malaysia)','Other Asia','Mexico & the Americas','Rest of world'],datasets:[
+  {data:[62,14,14,10],backgroundColor:[C.red,C.amber,C.cyan,'#4a577d'],borderColor:'#0d1626',borderWidth:2}
+]},options:baseOpts({cutout:'58%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:9,padding:12,font:{size:11.5}}},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}})});
+
+/* ---- 10. The missing-imports gap ---- */
+new Chart(chGap,{type:'line',data:{labels:pYears,datasets:[
+  {label:'China-reported exports TO the US',data:[430,470,420,455,575,580,500,520,440],borderColor:C.amber,backgroundColor:'rgba(240,180,67,.10)',fill:'+1',tension:.3,pointRadius:3,pointBackgroundColor:C.amber},
+  {label:'US-reported imports FROM China',data:[504,539,449,432,504,536,427,439,308],borderColor:C.cyan,backgroundColor:'rgba(34,211,238,.04)',fill:false,tension:.3,pointRadius:3,pointBackgroundColor:C.cyan}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:12,font:{size:11.5}}},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.dataset.label+': $'+c.parsed.y+'B'}}},scales:{y:{grid,title:{display:true,text:'$ Billions'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:gridX}}})});
+
+/* ---- 11. True-exposure decomposition (illustrative) ---- */
+new Chart(chIceberg,{type:'bar',data:{labels:['Headline (US-reported)','Estimated true exposure'],datasets:[
+  {label:'Direct US-reported imports',data:[308,308],backgroundColor:C.cyan,borderRadius:4,stack:'s'},
+  {label:'Uncounted de minimis (~$60B)',data:[0,60],backgroundColor:C.amber,borderRadius:4,stack:'s'},
+  {label:'Embedded / rerouted via connectors (est.)',data:[0,132],backgroundColor:C.red,borderRadius:4,stack:'s'}
+]},options:baseOpts({plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,padding:10,font:{size:11}}},tooltip:{backgroundColor:'#04101f',borderColor:C.line,borderWidth:1,padding:10,callbacks:{label:c=>c.dataset.label+': $'+c.parsed.y+'B'}}},scales:{x:{stacked:true,grid:gridX},y:{stacked:true,grid,title:{display:true,text:'$ Billions (2025)'},ticks:{callback:v=>'$'+v+'B'},max:560}}})});
+
+/* ============ WORLD REROUTING GLOBE (China-hub, two-hop arcs) ============ */
+(function(){
+  const svg=document.getElementById('rerouteglobe');
+  if(!svg)return;
+  const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const W=980,H=600,R=215,cx=490,cy=292,D2R=Math.PI/180,lat0=16*D2R;
+  const tip=document.getElementById('tip');
+
+  const defs=el('defs',{});
+  defs.innerHTML=`
+   <radialGradient id="ocean" cx="40%" cy="30%" r="80%">
+     <stop offset="0%" stop-color="#2a4d7a"/><stop offset="52%" stop-color="#173258"/><stop offset="100%" stop-color="#0b1a33"/>
+   </radialGradient>
+   <radialGradient id="atmos" cx="50%" cy="50%" r="50%">
+     <stop offset="74%" stop-color="#34d0e6" stop-opacity="0"/><stop offset="90%" stop-color="#34d0e6" stop-opacity="0.30"/><stop offset="100%" stop-color="#34d0e6" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="sheen" cx="33%" cy="26%" r="62%">
+     <stop offset="0%" stop-color="#ffffff" stop-opacity="0.20"/><stop offset="42%" stop-color="#ffffff" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="shade" cx="72%" cy="76%" r="68%">
+     <stop offset="55%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#04101f" stop-opacity="0.55"/>
+   </radialGradient>
+   <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#3c5374"/><stop offset="100%" stop-color="#2a3d5a"/>
+   </linearGradient>
+   <filter id="nodeglow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>`;
+  svg.appendChild(defs);
+
+  const bg=el('g',{});
+  let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  for(let i=0;i<140;i++){const x=rnd()*W,y=rnd()*H,dx=x-cx,dy=y-cy;
+    if(Math.hypot(dx,dy)<R+24)continue;
+    bg.appendChild(el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:(rnd()*1.3+0.2).toFixed(2),fill:'#cfe0ff','fill-opacity':(rnd()*0.6+0.12).toFixed(2)}));}
+  svg.appendChild(bg);
+  svg.appendChild(el('circle',{cx,cy,r:R+30,fill:'url(#atmos)'}));
+  let layer=el('g',{});svg.appendChild(layer);
+
+  const CN={c:'China',lon:104,lat:35};
+  const US={c:'USA',lon:-98,lat:39};
+  const conn=[
+    {c:'Mexico',lon:-102,lat:23,sh:8.0,col:C.amber,note:'Nearshoring + some Chinese FDI back door'},
+    {c:'Vietnam',lon:108,lat:16,sh:7.0,col:C.red,note:'Largest reroute channel - 20% + 40% transship tariff'},
+    {c:'Thailand',lon:101,lat:15,sh:3.0,col:C.amber,note:'Electronics assembly hub'},
+    {c:'Malaysia',lon:102,lat:4,sh:3.0,col:C.amber,note:'Semiconductors + assembly'},
+    {c:'Cambodia',lon:105,lat:12,sh:1.2,col:C.red,note:'Thin local value - largely transshipment'},
+    {c:'Indonesia',lon:113,lat:-2,sh:2.0,col:C.green,note:'Mostly genuine reallocation'},
+    {c:'India',lon:78,lat:21,sh:4.0,col:C.green,note:'Genuine reallocation - real capacity'}
+  ];
+  const continents=[
+    [[-168,65],[-140,71],[-95,71],[-58,52],[-66,45],[-80,40],[-97,28],[-105,30],[-118,33],[-126,40],[-150,59],[-168,65]],
+    [[-118,32],[-106,23],[-95,17],[-84,10],[-90,15],[-104,19],[-112,24]],
+    [[-80,9],[-62,5],[-48,-6],[-58,-22],[-72,-20],[-79,-5]],
+    [[88,52],[108,54],[125,50],[122,40],[120,30],[110,21],[100,23],[90,33],[84,44]],
+    [[97,22],[106,17],[109,11],[104,9],[99,8],[97,15]],
+    [[95,6],[118,3],[141,-3],[150,-9],[120,-10],[100,-3]],
+    [[129,31],[140,37],[143,43],[137,34]],
+    [[113,-12],[135,-12],[151,-25],[140,-38],[120,-35],[113,-22]],
+    [[-12,58],[28,60],[42,48],[20,36],[-8,36],[-10,46]],
+    [[12,34],[42,30],[50,12],[40,-8],[14,4],[8,22]],
+    [[68,8],[78,8],[88,22],[78,30],[70,24],[68,16]]
+  ];
+  const clamp=p=>{const dx=p.x-cx,dy=p.y-cy,m=Math.hypot(dx,dy)||1;return{x:cx+dx/m*R,y:cy+dy/m*R};};
+
+  function arc(g,a,b,color,t,wide){
+    if(!a.front||!b.front)return;
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,vx=mx-cx,vy=my-cy,vm=Math.hypot(vx,vy)||1,lift=40+wide*16,qx=mx+vx/vm*lift,qy=my+vy/vm*lift;
+    g.appendChild(el('path',{d:`M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`,fill:'none',
+      stroke:color,'stroke-width':wide,'stroke-opacity':0.62,'stroke-linecap':'round','stroke-dasharray':'1 7','stroke-dashoffset':(-t*0.05).toFixed(1)}));
+  }
+
+  function draw(l0deg,t){
+    const l0=l0deg*D2R;
+    const proj=(lon,lat)=>{lon*=D2R;lat*=D2R;
+      const cosc=Math.sin(lat0)*Math.sin(lat)+Math.cos(lat0)*Math.cos(lat)*Math.cos(lon-l0);
+      const x=R*Math.cos(lat)*Math.sin(lon-l0),y=R*(Math.cos(lat0)*Math.sin(lat)-Math.sin(lat0)*Math.cos(lat)*Math.cos(lon-l0));
+      return {x:cx+x,y:cy-y,front:cosc>=0};};
+    const g=el('g',{});
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'url(#ocean)',stroke:'#3c5887','stroke-width':1.2}));
+    const gl=p=>{if(p.length<2)return;g.appendChild(el('path',{d:p.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join(' '),fill:'none',stroke:'#3a547f','stroke-width':0.7,'stroke-opacity':0.5}));};
+    for(let lon=-180;lon<180;lon+=30){const p=[];for(let la=-85;la<=85;la+=5){const q=proj(lon,la);if(q.front)p.push(q);}gl(p);}
+    for(let la=-60;la<=60;la+=30){const p=[];for(let lon=-180;lon<=180;lon+=5){const q=proj(lon,la);if(q.front)p.push(q);}gl(p);}
+    continents.forEach(poly=>{const fr=poly.map(([lo,la])=>proj(lo,la).front);if(fr.filter(Boolean).length<2)return;
+      const pp=poly.map(([lo,la])=>{const q=proj(lo,la);return q.front?q:clamp(q);});
+      g.appendChild(el('path',{d:pp.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join(' ')+' Z',fill:'url(#land)',stroke:'#5d7ca6','stroke-width':0.8,'stroke-opacity':0.6,'stroke-linejoin':'round'}));});
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'url(#shade)'}));
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'url(#sheen)'}));
+    g.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#0b1626','stroke-width':1.4,'stroke-opacity':0.5}));
+
+    const pCN=proj(CN.lon,CN.lat),pUS=proj(US.lon,US.lat);
+    // hop 1: China -> connector (red); hop 2: connector -> US (cyan)
+    conn.forEach(s=>{const p=proj(s.lon,s.lat);
+      arc(g,pCN,p,C.red,t,Math.max(1.4,s.sh/4));
+      arc(g,p,pUS,C.cyan,t,Math.max(1.4,s.sh/4));});
+
+    // USA importer node
+    if(pUS.front){g.appendChild(el('circle',{cx:pUS.x,cy:pUS.y,r:13,fill:'#eef3fb','fill-opacity':0.12,filter:'url(#nodeglow)'}));
+      g.appendChild(el('circle',{cx:pUS.x,cy:pUS.y,r:6,fill:'#eef3fb',stroke:'#0b1626','stroke-width':1.5}));
+      g.appendChild(el('text',{x:pUS.x,y:pUS.y-14,fill:'#eef3fb','font-size':11.5,'text-anchor':'middle','font-weight':800,'paint-order':'stroke',stroke:'#0b1626','stroke-width':3,'stroke-linejoin':'round'})).textContent='USA · importer';}
+
+    const pulse=1+Math.sin(t*0.004)*0.14;
+    // China hub node
+    if(pCN.front){g.appendChild(el('circle',{cx:pCN.x,cy:pCN.y,r:(20*pulse).toFixed(1),fill:C.red,'fill-opacity':0.18,filter:'url(#nodeglow)'}));
+      const cc=el('circle',{cx:pCN.x,cy:pCN.y,r:11,fill:C.red+'dd',stroke:'#0b1626','stroke-width':1.5,class:'bub'});
+      g.appendChild(cc);
+      g.appendChild(el('text',{x:pCN.x,y:pCN.y+24,fill:'#ffd7d2','font-size':11,'text-anchor':'middle','font-weight':800,'paint-order':'stroke',stroke:'#0d1d38','stroke-width':2.8,'stroke-linejoin':'round'})).textContent='China · origin';
+      cc.addEventListener('mousemove',e=>{tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-10)+'px';
+        tip.innerHTML='<b>China</b><br>Origin of components, capital and<br>near-finished goods that reroute<br>through the connector economies.';});
+      cc.addEventListener('mouseleave',()=>tip.style.opacity=0);}
+
+    // connector nodes
+    conn.forEach(s=>{const p=proj(s.lon,s.lat);if(!p.front)return;
+      const r=Math.max(6,Math.sqrt(s.sh)*4.2);
+      g.appendChild(el('circle',{cx:p.x,cy:p.y,r:((r+5)*pulse).toFixed(1),fill:s.col,'fill-opacity':0.20,filter:'url(#nodeglow)'}));
+      const cir=el('circle',{cx:p.x,cy:p.y,r:r.toFixed(1),fill:s.col+'cc',stroke:'#0b1626','stroke-width':1.3,class:'bub'});
+      g.appendChild(cir);
+      g.appendChild(el('text',{x:p.x,y:p.y+r+11,fill:'#d4e0f2','font-size':9.5,'text-anchor':'middle','font-weight':700,'paint-order':'stroke',stroke:'#0d1d38','stroke-width':2.6,'stroke-linejoin':'round'})).textContent=s.c;
+      cir.addEventListener('mousemove',e=>{tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-10)+'px';
+        tip.innerHTML='<b>'+s.c+'</b><br>US share captured: '+s.sh+'%<br>'+s.note;});
+      cir.addEventListener('mouseleave',()=>tip.style.opacity=0);
+    });
+    g.appendChild(el('text',{x:cx,y:cy+R+32,fill:C.faint,'font-size':10.5,'text-anchor':'middle'})).textContent='Red arcs = China → connector (components & capital) · Cyan arcs = connector → USA (final import) · hover to pause';
+    svg.replaceChild(g,layer);layer=g;
+  }
+
+  let lon0deg=-150,last=0,spin=true;
+  svg.addEventListener('pointerenter',()=>spin=false);
+  svg.addEventListener('pointerleave',()=>{spin=true;tip.style.opacity=0;});
+  function loop(ts){if(!last)last=ts;const dt=ts-last;last=ts;
+    if(spin){lon0deg+=dt*0.007;if(lon0deg>180)lon0deg-=360;draw(lon0deg,ts);}
+    requestAnimationFrame(loop);}
+  draw(lon0deg,0);
+  requestAnimationFrame(loop);
+})();
+
+/* ============ SCROLL REVEAL ============ */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
